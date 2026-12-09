@@ -1,0 +1,4 @@
+{
+  "buildCommand": "python3 wird-v2.0-final/wird-v2.0-final/code/build.py --public",
+  "outputDirectory": "wird-v2.0-final/wird-v2.0-final/code/dist/public"
+}

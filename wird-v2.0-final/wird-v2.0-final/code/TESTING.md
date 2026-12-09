@@ -14,7 +14,10 @@
 ```bash
 pip install playwright && python -m playwright install chromium
 python3 build.py && python3 tests/smoke.py --shots tests/shots
+python3 tests/regressions.py
 ```
+
+يفتح `regressions.py` التطبيق على خادم محلي وفي ملف متصفح معزول، ويفحص حفظ العدّ بين تبويبين، وحدود اليوم ووقت القراءة، واسترجاع السجلات الناقصة، وحفظ تفضيلات العرض، وإزالة البريد من الحساب التجريبي. لا يؤثر الاختبار في بيانات المستخدم. يمكن ضبط `WIRD_BROWSER_CHANNEL` على `chrome` أو `msedge` لاستخدام متصفح مثبّت.
 
 ## فحوص يدوية في هذا الإصدار
 

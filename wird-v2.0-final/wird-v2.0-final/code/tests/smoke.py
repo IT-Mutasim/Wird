@@ -14,7 +14,7 @@ and saves screenshots of a few key screens.
 The clock is fixed to 09:30 (morning window open) so time-dependent screens are repeatable;
 a second pass at 23:30 checks the locked morning wird.
 """
-import json, pathlib, sys
+import json, os, pathlib, sys
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -28,7 +28,10 @@ KEY_SHOTS = {'#home', '#r-m', '#f-0', '#garden', '#goals', '#prefs'}
 CHECK = """() => {
   const bad = [];
   if (document.documentElement.scrollWidth > window.innerWidth + 1) bad.push('overflow');
-  const hd = document.querySelector('.hhead, .hdr');
+  const view = document.querySelector('#view');
+  const hd = view.querySelector('.hhead, .top, .rtop > .between');
+  if (!hd && !view.querySelector('.donescr h1')) bad.push('missing-header');
+  if (!document.title || document.title.includes('undefined')) bad.push('missing-title');
   if (hd) { const r = [...hd.children].map((e) => e.getBoundingClientRect()).filter((b) => b.width && b.height);
     for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) { const a = r[i], b = r[j];
       if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) bad.push('header-overlap'); } }
@@ -39,7 +42,7 @@ CHECK = """() => {
 def run(clock):
     problems, count = [], 0
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(channel=os.environ.get('WIRD_BROWSER_CHANNEL'))
         for w in WIDTHS:
             ctx = browser.new_context(viewport={'width': w, 'height': 860})
             page = ctx.new_page()
