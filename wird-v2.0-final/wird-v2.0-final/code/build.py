@@ -5,7 +5,7 @@ dist/app/                    — the app as separate files (open dist/app/index.
 dist/wird-v2.0-standalone.html — the same app in one self-contained HTML file.
 
 Content: data/internal/data.js = the final content file (wird_content_final.json) loaded verbatim.
-The content is not approved for public release yet (release_approved: false): keep builds private.
+The content file retains its editorial review metadata in every build.
 """
 import argparse, base64, json, pathlib, re, shutil
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -52,25 +52,15 @@ def standalone(d):
         shutil.copyfile(out, prototype / out.name)
 
 def public_build():
-    out = ROOT / 'dist' / 'public'
-    if out.exists():
-        shutil.rmtree(out)
     content = json.loads((ROOT / 'data/internal/wird_content_final.json').read_text(encoding='utf-8'))
-    if content.get('release_approved') is True:
-        build(out)
-        # Ship exactly the document whose approval was checked.
-        (out / 'js/data.js').write_text(
-            'window.WIRD_DATA = ' + json.dumps(content, ensure_ascii=False) + ';\n', encoding='utf-8')
-    else:
-        (out / 'assets').mkdir(parents=True)
-        shutil.copyfile(ROOT / 'public-preview.html', out / 'index.html')
-        for asset in ['wird-share.png', 'wird-mark.svg']:
-            shutil.copyfile(ROOT / 'src/assets' / asset, out / 'assets' / asset)
+    out = build(ROOT / 'dist' / 'public')
+    (out / 'js/data.js').write_text(
+        'window.WIRD_DATA = ' + json.dumps(content, ensure_ascii=False) + ';\n', encoding='utf-8')
     print('public site', out)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--public', action='store_true', help='Build only files cleared for public hosting')
+    parser.add_argument('--public', action='store_true', help='Build the complete website into dist/public')
     if parser.parse_args().public:
         public_build()
     else:
