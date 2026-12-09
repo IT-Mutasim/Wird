@@ -1,0 +1,729 @@
+{
+  "name": "وِرد | Wird",
+  "version": "2.0",
+  "color": {
+    "themes": [
+      {
+        "id": "light",
+        "name": "نهار الفناء"
+      },
+      {
+        "id": "dark",
+        "name": "ليل الفناء"
+      }
+    ],
+    "tokens": [
+      {
+        "name": "bg-page",
+        "value": {
+          "light": "#FAF7F2",
+          "dark": "#1B1917"
+        },
+        "usage": "خلفية الصفحة — حجر جيري فاتح / ليل الفناء."
+      },
+      {
+        "name": "bg-sunken",
+        "value": {
+          "light": "#F3EEE6",
+          "dark": "#161412"
+        },
+        "usage": "مناطق غائرة: خلفية الأقسام، مسارات شرائط التقدم، أرضية الحديقة."
+      },
+      {
+        "name": "surface",
+        "value": {
+          "light": "#FFFDF9",
+          "dark": "#24211E"
+        },
+        "usage": "البطاقات والأسطح الرئيسية فوق bg-page."
+      },
+      {
+        "name": "surface-raised",
+        "value": {
+          "light": "#FFFFFF",
+          "dark": "#2E2A26"
+        },
+        "usage": "الحوارات والقوائم المنبثقة وسطح القراءة المركّز."
+      },
+      {
+        "name": "line",
+        "value": {
+          "light": "#E7DFD3",
+          "dark": "#3A3530"
+        },
+        "usage": "فواصل وحدود البطاقات الهادئة (زخرفية، لا تحمل معنى)."
+      },
+      {
+        "name": "line-strong",
+        "value": {
+          "light": "#908372",
+          "dark": "#7D7368"
+        },
+        "usage": "حدود حقول الإدخال وعناصر التحكم (3:1 على الخلفية والسطح)."
+      },
+      {
+        "name": "ink",
+        "value": {
+          "light": "#2B2622",
+          "dark": "#F1EBE2"
+        },
+        "usage": "النص الأساسي ونص الذكر. 14:1 على bg-page."
+      },
+      {
+        "name": "ink-muted",
+        "value": {
+          "light": "#6B6157",
+          "dark": "#B7AC9E"
+        },
+        "usage": "النص الثانوي والتواريخ والتلميحات (≥5:1 على الأسطح)."
+      },
+      {
+        "name": "clay-100",
+        "value": {
+          "light": "#F4E4DA",
+          "dark": "#3A2820"
+        },
+        "usage": "تعبئة خفيفة: يوم جزئي في التقويم، خلفية شارة، حالة محددة."
+      },
+      {
+        "name": "clay-300",
+        "value": {
+          "light": "#D9A68C",
+          "dark": "#8C5A44"
+        },
+        "usage": "تعبئة متوسطة: يوم مكتمل في سلسلة قصيرة، حدود التحديد."
+      },
+      {
+        "name": "clay-500",
+        "value": {
+          "light": "#B06A4E",
+          "dark": "#C98466"
+        },
+        "usage": "لون الهوية: قوس الشعار، أيقونات، مقطع ورد المساء في الحلقة (رسوم ≥3:1)."
+      },
+      {
+        "name": "clay-600",
+        "value": {
+          "light": "#97563D",
+          "dark": "#D99A7E"
+        },
+        "usage": "الإجراء الأساسي (زر «ابدأ / أكمل») — مع on-clay."
+      },
+      {
+        "name": "clay-700",
+        "value": {
+          "light": "#7A4430",
+          "dark": "#E8B59C"
+        },
+        "usage": "نص بلون الطين: روابط، تسميات مميزة."
+      },
+      {
+        "name": "on-clay",
+        "value": {
+          "light": "#FFFFFF",
+          "dark": "#1B1917"
+        },
+        "usage": "النص والأيقونات فوق clay-600."
+      },
+      {
+        "name": "wheat-100",
+        "value": {
+          "light": "#F6EBD6",
+          "dark": "#3A3122"
+        },
+        "usage": "خلفية ورد الصباح الخفيفة."
+      },
+      {
+        "name": "wheat-400",
+        "value": {
+          "light": "#D9B27A",
+          "dark": "#E2C08E"
+        },
+        "usage": "أوراق الشعار وزهور الحديقة (زخرفي فقط)."
+      },
+      {
+        "name": "wheat-600",
+        "value": {
+          "light": "#A87A38",
+          "dark": "#E2C08E"
+        },
+        "usage": "مقطع ورد الصباح في الحلقة والتقويم (رسوم ≥3:1)."
+      },
+      {
+        "name": "wheat-700",
+        "value": {
+          "light": "#8A6428",
+          "dark": "#EBCB9C"
+        },
+        "usage": "نص بلون الصباح على wheat-100 أو الخلفية."
+      },
+      {
+        "name": "shade-100",
+        "value": {
+          "light": "#E3E8EF",
+          "dark": "#232A36"
+        },
+        "usage": "خلفية ورد النوم الخفيفة؛ لافتات المعلومات."
+      },
+      {
+        "name": "shade-300",
+        "value": {
+          "light": "#A9B6C8",
+          "dark": "#6F829C"
+        },
+        "usage": "سماء الحديقة ليلًا، رسوم هادئة."
+      },
+      {
+        "name": "shade-500",
+        "value": {
+          "light": "#6F829C",
+          "dark": "#9FB0C8"
+        },
+        "usage": "مقطع ورد النوم في الحلقة (رسوم ≥3:1)."
+      },
+      {
+        "name": "shade-700",
+        "value": {
+          "light": "#3F4E66",
+          "dark": "#BCC9DB"
+        },
+        "usage": "نص معلوماتي ونص النوم؛ حلقة التركيز."
+      },
+      {
+        "name": "sage-100",
+        "value": {
+          "light": "#E9EBDF",
+          "dark": "#2A2D22"
+        },
+        "usage": "تربة/عشب الحديقة الخفيف."
+      },
+      {
+        "name": "sage-400",
+        "value": {
+          "light": "#9AA27E",
+          "dark": "#A9B18E"
+        },
+        "usage": "أوراق النباتات في الحديقة فقط — ليس لونًا للواجهة."
+      },
+      {
+        "name": "sage-600",
+        "value": {
+          "light": "#6E7656",
+          "dark": "#C0C7A6"
+        },
+        "usage": "سيقان وأوراق داكنة في رسوم الحديقة."
+      },
+      {
+        "name": "bloom-lilac",
+        "value": {
+          "light": "#A99BC9",
+          "dark": "#A99BC9"
+        },
+        "usage": "بتلات الخزامى والأوركيد — للرسوم فقط."
+      },
+      {
+        "name": "bloom-lilac-deep",
+        "value": {
+          "light": "#7F6FA6",
+          "dark": "#B9ADD6"
+        },
+        "usage": "عمق بتلات الخزامى؛ وعلامة «اكتملت النبتة» في التقويم (رسوم ≥3:1)."
+      },
+      {
+        "name": "bloom-blush",
+        "value": {
+          "light": "#E8B4AE",
+          "dark": "#C9928C"
+        },
+        "usage": "بتلات التوليب والكاميليا والفاوانيا — للرسوم فقط."
+      },
+      {
+        "name": "bloom-blush-deep",
+        "value": {
+          "light": "#C98A84",
+          "dark": "#B07A74"
+        },
+        "usage": "عمق البتلات الوردية — للرسوم فقط."
+      },
+      {
+        "name": "bloom-white",
+        "value": {
+          "light": "#FFFFFF",
+          "dark": "#F1EBE2"
+        },
+        "usage": "بتلات الياسمين والأقحوان والزنبق — للرسوم فقط."
+      },
+      {
+        "name": "action-primary",
+        "value": {
+          "light": "{clay-600}",
+          "dark": "{clay-600}"
+        },
+        "usage": "خلفية الزر الأساسي."
+      },
+      {
+        "name": "on-action-primary",
+        "value": {
+          "light": "{on-clay}",
+          "dark": "{on-clay}"
+        },
+        "usage": "نص الزر الأساسي."
+      },
+      {
+        "name": "focus-ring",
+        "value": {
+          "light": "{shade-700}",
+          "dark": "{shade-700}"
+        },
+        "usage": "حلقة التركيز للوحة المفاتيح — 2px مع فراغ 2px."
+      },
+      {
+        "name": "wird-morning",
+        "value": {
+          "light": "{wheat-600}",
+          "dark": "{wheat-600}"
+        },
+        "usage": "رمز ورد الصباح في الرسوم (مع أيقونة الشروق والاسم)."
+      },
+      {
+        "name": "wird-evening",
+        "value": {
+          "light": "{clay-500}",
+          "dark": "{clay-500}"
+        },
+        "usage": "رمز ورد المساء في الرسوم (مع أيقونة الغروب والاسم)."
+      },
+      {
+        "name": "wird-sleep",
+        "value": {
+          "light": "{shade-500}",
+          "dark": "{shade-500}"
+        },
+        "usage": "رمز ورد النوم في الرسوم (مع أيقونة الهلال والاسم)."
+      },
+      {
+        "name": "status-review",
+        "value": {
+          "light": "{wheat-700}",
+          "dark": "{wheat-700}"
+        },
+        "usage": "نص «قيد المراجعة» للمحتوى غير المعتمد — دائمًا مع أيقونة."
+      },
+      {
+        "name": "flower-marker",
+        "value": {
+          "light": "{bloom-lilac-deep}",
+          "dark": "{bloom-lilac-deep}"
+        },
+        "usage": "نقطة «اكتملت النبتة» تحت اليوم في التقويم وشريط الأسبوع."
+      },
+      {
+        "name": "status-error",
+        "value": {
+          "light": "#A63D2E",
+          "dark": "#E58C7A"
+        },
+        "usage": "أخطاء النماذج والعمليات فقط — ليس للانقطاع أبدًا."
+      }
+    ]
+  },
+  "type": {
+    "fonts": [
+      {
+        "family": "El Messiri",
+        "file": "fonts/ElMessiri-Variable.woff2",
+        "weight": "400 700"
+      },
+      {
+        "family": "IBM Plex Sans Arabic",
+        "file": "fonts/IBMPlexSansArabic-400.woff2",
+        "weight": "400"
+      },
+      {
+        "family": "IBM Plex Sans Arabic",
+        "file": "fonts/IBMPlexSansArabic-500.woff2",
+        "weight": "500"
+      },
+      {
+        "family": "IBM Plex Sans Arabic",
+        "file": "fonts/IBMPlexSansArabic-600.woff2",
+        "weight": "600"
+      },
+      {
+        "family": "IBM Plex Sans Arabic",
+        "file": "fonts/IBMPlexSansArabic-700.woff2",
+        "weight": "700"
+      },
+      {
+        "family": "Noto Naskh Arabic",
+        "file": "fonts/NotoNaskhArabic-Variable.woff2",
+        "weight": "400 700"
+      }
+    ],
+    "families": {
+      "display": "\"El Messiri\", \"IBM Plex Sans Arabic\", system-ui, sans-serif",
+      "ui": "\"IBM Plex Sans Arabic\", system-ui, sans-serif",
+      "dhikr": "\"Noto Naskh Arabic\", \"Amiri\", serif"
+    },
+    "groups": [
+      {
+        "name": "العناوين",
+        "family": "display",
+        "styles": [
+          {
+            "name": "display",
+            "fontSize": "32px",
+            "lineHeight": "44px",
+            "fontWeight": 700,
+            "sample": "كلَّ يومٍ وِرد",
+            "usage": "عناوين الشاشات الكبيرة وشاشة الإتمام."
+          },
+          {
+            "name": "h1",
+            "fontSize": "26px",
+            "lineHeight": "38px",
+            "fontWeight": 700,
+            "sample": "مساء النور",
+            "usage": "ترحيب الرئيسية وعنوان الصفحة."
+          },
+          {
+            "name": "h2",
+            "fontSize": "20px",
+            "lineHeight": "30px",
+            "fontWeight": 600,
+            "sample": "تقدمي",
+            "usage": "عناوين الأقسام والبطاقات المهمة."
+          }
+        ]
+      },
+      {
+        "name": "الواجهة",
+        "family": "ui",
+        "styles": [
+          {
+            "name": "title",
+            "fontSize": "17px",
+            "lineHeight": "26px",
+            "fontWeight": 600,
+            "sample": "أذكار المساء",
+            "usage": "عنوان بطاقة، عنوان ذكر."
+          },
+          {
+            "name": "body",
+            "fontSize": "15px",
+            "lineHeight": "24px",
+            "fontWeight": 400,
+            "sample": "توقفت عند الذكر ٧ من ١٤",
+            "usage": "النص الأساسي للواجهة."
+          },
+          {
+            "name": "label",
+            "fontSize": "15px",
+            "lineHeight": "20px",
+            "fontWeight": 600,
+            "sample": "أكمل القراءة",
+            "usage": "نص الأزرار."
+          },
+          {
+            "name": "body-sm",
+            "fontSize": "13px",
+            "lineHeight": "20px",
+            "fontWeight": 400,
+            "sample": "الأطول: ٢١ يومًا",
+            "usage": "بيانات ثانوية."
+          },
+          {
+            "name": "caption",
+            "fontSize": "12px",
+            "lineHeight": "18px",
+            "fontWeight": 500,
+            "sample": "بيانات تجريبية",
+            "usage": "تسميات صغيرة، تسميات التنقل. أصغر حجم مسموح."
+          }
+        ]
+      },
+      {
+        "name": "نص الذكر",
+        "family": "dhikr",
+        "styles": [
+          {
+            "name": "dhikr-lg",
+            "fontSize": "30px",
+            "lineHeight": "60px",
+            "fontWeight": 400,
+            "sample": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.",
+            "usage": "حجم القراءة الكبير (اختيار المستخدم)."
+          },
+          {
+            "name": "dhikr-md",
+            "fontSize": "25px",
+            "lineHeight": "50px",
+            "fontWeight": 400,
+            "sample": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.",
+            "usage": "الحجم الافتراضي لنص الذكر على الجوال. ارتفاع السطر = ضعف الحجم لحماية التشكيل."
+          },
+          {
+            "name": "dhikr-sm",
+            "fontSize": "21px",
+            "lineHeight": "42px",
+            "fontWeight": 400,
+            "sample": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.",
+            "usage": "الأذكار الطويلة والمعاينات. لا أصغر منه للنص الديني."
+          }
+        ]
+      }
+    ]
+  },
+  "spacing": {
+    "tokens": [
+      {
+        "name": "space-1",
+        "value": "4px",
+        "usage": "بين الأيقونة ونصها الصغير."
+      },
+      {
+        "name": "space-2",
+        "value": "8px",
+        "usage": "داخل المجموعات الصغيرة."
+      },
+      {
+        "name": "space-3",
+        "value": "12px",
+        "usage": "بين عناصر البطاقة."
+      },
+      {
+        "name": "space-4",
+        "value": "16px",
+        "usage": "حشو البطاقة، هامش الشاشة على الجوال."
+      },
+      {
+        "name": "space-5",
+        "value": "20px",
+        "usage": "هامش الشاشة الافتراضي على الجوال."
+      },
+      {
+        "name": "space-6",
+        "value": "24px",
+        "usage": "بين البطاقات والأقسام."
+      },
+      {
+        "name": "space-8",
+        "value": "32px",
+        "usage": "بين الأقسام الكبيرة."
+      },
+      {
+        "name": "space-10",
+        "value": "40px",
+        "usage": "هامش سطح المكتب."
+      },
+      {
+        "name": "space-14",
+        "value": "56px",
+        "usage": "مسافة الأقسام في صفحات المحتوى."
+      }
+    ]
+  },
+  "radius": {
+    "tokens": [
+      {
+        "name": "radius-sm",
+        "value": "10px",
+        "usage": "الشارات الصغيرة، حقول الإدخال."
+      },
+      {
+        "name": "radius-md",
+        "value": "14px",
+        "usage": "الأزرار."
+      },
+      {
+        "name": "radius-lg",
+        "value": "20px",
+        "usage": "البطاقات."
+      },
+      {
+        "name": "radius-xl",
+        "value": "28px",
+        "usage": "الحوارات وورقة القراءة."
+      },
+      {
+        "name": "radius-arch",
+        "value": "160px",
+        "usage": "قمة القوس فقط: بطاقة الورد المقترح وإطار الحديقة (border-radius: arch arch lg lg)."
+      },
+      {
+        "name": "radius-pill",
+        "value": "999px",
+        "usage": "الرقاقات وأزرار الأيقونات الدائرية."
+      }
+    ]
+  },
+  "shadow": {
+    "tokens": [
+      {
+        "name": "shadow-1",
+        "value": {
+          "light": "0 1px 2px rgba(43,38,34,0.06)",
+          "dark": "none"
+        },
+        "usage": "البطاقات العادية — أو لا شيء؛ نفضّل الحدود الهادئة."
+      },
+      {
+        "name": "shadow-2",
+        "value": {
+          "light": "0 8px 24px rgba(43,38,34,0.10)",
+          "dark": "0 8px 24px rgba(0,0,0,0.40)"
+        },
+        "usage": "الحوارات والقوائم المنبثقة فقط."
+      }
+    ]
+  },
+  "duration": {
+    "tokens": [
+      {
+        "name": "duration-fast",
+        "value": "150ms",
+        "usage": "ضغطة العداد، تغيّر الحالة."
+      },
+      {
+        "name": "duration-base",
+        "value": "250ms",
+        "usage": "الانتقالات بين الشاشات والحوارات."
+      },
+      {
+        "name": "duration-grow",
+        "value": "600ms",
+        "usage": "حركة نمو النبتة مرة واحدة عند مرحلة جديدة."
+      }
+    ]
+  },
+  "easing": {
+    "tokens": [
+      {
+        "name": "ease-calm",
+        "value": "cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "usage": "كل الحركات: بداية واضحة ونهاية ناعمة. يُلغى مع prefers-reduced-motion."
+      }
+    ]
+  },
+  "v2": {
+    "note": "Final design additions (v2.0). Base tokens above are unchanged except the softened dark theme in tokens.css.",
+    "darkTheme": {
+      "--bg-page": "#1E1C1A",
+      "--bg-sunken": "#191715",
+      "--surface": "#262320",
+      "--surface-raised": "#2D2926",
+      "--line": "#34302B",
+      "--line-strong": "#655D54",
+      "--ink": "#E4DDD3",
+      "--ink-muted": "#ABA195",
+      "--clay-100": "#33271F",
+      "--clay-300": "#74503F",
+      "--clay-500": "#A9755E",
+      "--clay-600": "#9A6249",
+      "--clay-700": "#CFA28B",
+      "--on-clay": "#F4EDE5",
+      "--wheat-100": "#302A20",
+      "--wheat-400": "#BFA27A",
+      "--wheat-600": "#BFA27A",
+      "--wheat-700": "#D2B992",
+      "--shade-100": "#252A31",
+      "--shade-300": "#56637A",
+      "--shade-500": "#8493A8",
+      "--shade-700": "#A9B5C6",
+      "--sage-400": "#8F9679",
+      "--sage-600": "#A9B092",
+      "--flower-marker": "#9F94BD",
+      "--status-error": "#D4806E"
+    },
+    "inkMutedLight": "#5F564D",
+    "typeScale": {
+      "numXL": "700 40px/1 El Messiri",
+      "numL": "700 26px/1.2 El Messiri",
+      "cardTitle": "17px",
+      "small": "12.5px"
+    },
+    "dhikrSize": {
+      "s": "22px",
+      "m": "26px (default)",
+      "l": "32px"
+    },
+    "wirdTint": {
+      "m": "wheat",
+      "e": "clay",
+      "s": "shade",
+      "f": "lilac (--flower-marker 14% on surface)"
+    },
+    "readingWindows": {
+      "morning": "03:00-11:59",
+      "evening": "12:00-23:59",
+      "sleep": "any time",
+      "free": "any time"
+    },
+    "stations": {
+      "days": [
+        7,
+        14,
+        30,
+        90,
+        180,
+        365
+      ],
+      "after": "every 365 days",
+      "count": "cumulative complete days (all three wirds)"
+    },
+    "medalTiers": {
+      "t1": "< 30 wheat",
+      "t2": "30-179 clay",
+      "t3": "180-364 shade",
+      "t4": ">= 365 lilac"
+    },
+    "planter": {
+      "light": {
+        "curb": "#F1E6D3",
+        "wallL": "#E4D4B9",
+        "wallR": "#D2BE9E",
+        "joint": "#C9B391",
+        "soilHi": "#8E6247",
+        "soilLo": "#7A5139",
+        "soilShade": "#5E3D2B",
+        "baseL": "#CBB592",
+        "baseR": "#BBA37F"
+      },
+      "dark": {
+        "curb": "#4A4339",
+        "wallL": "#3E3830",
+        "wallR": "#353029",
+        "joint": "#2E2924",
+        "soilHi": "#4E3728",
+        "soilLo": "#432F22",
+        "soilShade": "#2C1F17",
+        "baseL": "#2F2A24",
+        "baseR": "#29241F"
+      },
+      "grid": "2:1 isometric, tile 64x32; k = smallest odd >= 3 with k*k >= n; rings around centre, seeded shuffle"
+    },
+    "subha": {
+      "beads": 33,
+      "goal": [
+        33,
+        100,
+        "none"
+      ],
+      "reached": "sage beads + check"
+    },
+    "motion": {
+      "sway": "±1.6deg 7s",
+      "growStage": "0.8s",
+      "slide": "18px 0.35s",
+      "celebrate": "2.2s overlay",
+      "langPill": "300ms",
+      "reducedMotion": "all off"
+    },
+    "breakpoints": {
+      "homeRow": 600,
+      "sourcesTable": 720,
+      "layout": 960,
+      "freeGrid3": 1100
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+ "v": 3,
+ "assetGroups": {
+  "Logos": {
+   "files": {
+    "wird-app-icon-dark.svg": {
+     "blob": "c5c953fc3c0b17ac480b372547829e01",
+     "name": "wird-app-icon-dark.svg",
+     "size": 718,
+     "type": "image/svg+xml"
+    },
+    "wird-app-icon.svg": {
+     "blob": "d259540d793d9549d013486643e7559a",
+     "name": "wird-app-icon.svg",
+     "size": 718,
+     "type": "image/svg+xml"
+    },
+    "wird-favicon.svg": {
+     "blob": "cf3cdabc6c136928559569195f7010c0",
+     "name": "wird-favicon.svg",
+     "size": 326,
+     "type": "image/svg+xml"
+    },
+    "wird-logo-ar-dark.svg": {
+     "blob": "affb161c927d54249f02758d476aabf3",
+     "name": "wird-logo-ar-dark.svg",
+     "size": 4129,
+     "type": "image/svg+xml"
+    },
+    "wird-logo-ar.svg": {
+     "blob": "28c63e5158148756de1ba1614b559e67",
+     "name": "wird-logo-ar.svg",
+     "size": 4129,
+     "type": "image/svg+xml"
+    },
+    "wird-logo-bilingual-dark.svg": {
+     "blob": "7c8063c718831b1457da5b5220fd2fb9",
+     "name": "wird-logo-bilingual-dark.svg",
+     "size": 10039,
+     "type": "image/svg+xml"
+    },
+    "wird-logo-bilingual.svg": {
+     "blob": "8514df792bd42584cfc3a962f8d3fd32",
+     "name": "wird-logo-bilingual.svg",
+     "size": 10039,
+     "type": "image/svg+xml"
+    },
+    "wird-logo-en-dark.svg": {
+     "blob": "91486ab5e47b3bfee97f1e3a85483f8b",
+     "name": "wird-logo-en-dark.svg",
+     "size": 4632,
+     "type": "image/svg+xml"
+    },
+    "wird-logo-en.svg": {
+     "blob": "9e96441e70dd9bc6f1d9d2e661c4bb59",
+     "name": "wird-logo-en.svg",
+     "size": 4632,
+     "type": "image/svg+xml"
+    },
+    "wird-mark-dark.svg": {
+     "blob": "3e25e651f23e98a1c5ce32345448363d",
+     "name": "wird-mark-dark.svg",
+     "size": 588,
+     "type": "image/svg+xml"
+    },
+    "wird-mark.svg": {
+     "blob": "44200981fdf30039f8d1005aa26b575c",
+     "name": "wird-mark.svg",
+     "size": 588,
+     "type": "image/svg+xml"
+    }
+   },
+   "name": "Logos",
+   "order": [
+    "wird-logo-ar.svg",
+    "wird-logo-ar-dark.svg",
+    "wird-logo-en.svg",
+    "wird-logo-en-dark.svg",
+    "wird-logo-bilingual.svg",
+    "wird-logo-bilingual-dark.svg",
+    "wird-mark.svg",
+    "wird-mark-dark.svg",
+    "wird-app-icon.svg",
+    "wird-app-icon-dark.svg",
+    "wird-favicon.svg"
+   ],
+   "tile": "l"
+  }
+ },
+ "blobs": {},
+ "createdOnFiles": {
+  "at": "2026-12-07T18:55:00Z",
+  "v": 1
+ },
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "groups": [
+  "Logos"
+ ],
+ "lastChange": {
+  "by": "Claude",
+  "at": "2026-12-08T00:30:00Z",
+  "via": "Claude (chat)",
+  "note": "حلقة الإنجاز تمتلئ بالأوراد المكتملة فقط، أحواض الحديقة تتوسع، الهدف لا يغيّر السجل السابق"
+ },
+ "layout": "files",
+ "libraries": [],
+ "namespace": "Wird",
+ "sections": {},
+ "title": "وِرد — نظام التصميم"
+}

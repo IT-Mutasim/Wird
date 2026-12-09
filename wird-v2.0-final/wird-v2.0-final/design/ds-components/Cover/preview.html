@@ -1,0 +1,37 @@
+<!-- @dsCard height=300 -->
+<!doctype html>
+<html lang="ar" dir="ltr">
+<head><meta charset="utf-8">
+<style>
+body{margin:0;background:var(--bg-page)}
+.cv{position:relative;width:960px;height:300px;overflow:hidden;background:var(--bg-page)}
+.cv svg{position:absolute;left:0;top:0}
+.clay{fill:var(--clay-500)}
+.shade{fill:var(--shade-700)}
+.wheat{fill:var(--wheat-400)}
+.tint{fill:var(--clay-100)}
+.ground{fill:var(--bg-page)}
+.name{position:absolute;left:48px;bottom:56px;width:420px;font:700 64px/0.95 var(--font-display);color:var(--ink);white-space:nowrap}
+.tag{position:absolute;left:48px;bottom:28px;width:420px;font:500 14px/20px var(--font-ui);color:var(--ink-muted)}
+</style></head>
+<body>
+<div class="cv">
+<svg width="960" height="300" viewBox="0 0 960 300" aria-hidden="true">
+<!-- blocks: clay-500 tall arch slab 160×(300−48), shade-700 arch 120×200, clay-100 tint arch 120×144, wheat-400 disc r=24 (space-6) -->
+<!-- arrangement: an arcade — arches of unequal height standing on the bottom edge, x ≥ 520, 24px (space-6) apart -->
+<!-- pattern: arch silhouettes (literal motif: the courtyard doorway is the brand) — three small arch windows cut from the clay slab in the ground colour -->
+<!-- scales: radius-arch read as half the block width (a true half-round); gaps space-6 (24); window width space-6, height space-10 -->
+<path class="tint" d="M520 300 V216 A60 60 0 0 1 640 216 V300 Z"/>
+<path class="clay" d="M664 300 V128 A80 80 0 0 1 824 128 V300 Z"/>
+<path class="ground" d="M692 300 V252 A12 12 0 0 1 716 252 V300 Z"/>
+<path class="ground" d="M732 300 V252 A12 12 0 0 1 756 252 V300 Z"/>
+<path class="ground" d="M772 300 V252 A12 12 0 0 1 796 252 V300 Z"/>
+<path class="shade" d="M848 300 V160 A60 60 0 0 1 968 160 V300 Z"/>
+<circle class="wheat" cx="744" cy="104" r="24"/>
+</svg>
+<p class="name" lang="ar">وِرد | Wird</p>
+<p class="tag" lang="ar" dir="rtl" style="text-align:left">كلَّ يومٍ وِرد — رفيقك في المحافظة على أذكارك</p>
+</div>
+<script></script>
+</body>
+</html>
