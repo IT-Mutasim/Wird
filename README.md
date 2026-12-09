@@ -1,73 +1,64 @@
 
+README
+ · MD
+<div dir="rtl">
+ 
 <div align="center">
-
+ 
 # وِرد | Wird
-
-### كلَّ يومٍ وِرد
-
-منصة تفاعلية تساعد المسلمين على المحافظة على أذكارهم وبناء عادة يومية مستمرة.
-
+ 
+كلَّ يومٍ وِرد
+ 
 ![Version](https://img.shields.io/badge/Version-2.0-97563D?style=flat-square)
 ![Status](https://img.shields.io/badge/Status-In_Development-708267?style=flat-square)
 ![Platform](https://img.shields.io/badge/Platform-Web-3F4E66?style=flat-square)
-
+ 
 </div>
-
+ 
 ---
-
+ 
 ## عن المشروع
-
-وِرد مشروع يهدف إلى تسهيل قراءة الأذكار اليومية، من خلال تجربة استخدام بسيطة ونظام تحفيزي يساعد المستخدم على متابعة تقدمه والاستمرار في بناء عاداته.
-
+ 
+تطبيق ويب يساعد المسلم على المحافظة على أذكاره اليومية وبناء عادة مستمرة، بتجربة بسيطة ونظام تحفيزي هادئ.
+ 
 ## المزايا
-
-- أذكار الصباح والمساء والنوم.
+ 
+- أذكار الصباح والمساء والنوم، كلٌّ في وقته.
 - عرض الورد المناسب للوقت الحالي.
-- حديقة تفاعلية تنمو مع التقدم اليومي.
-- أهداف شخصية ومتابعة الاستمرارية والإنجازات.
+- نبتة يومية تنمو مع الأوراد وتنضم إلى الحديقة.
+- محطات إنجاز ومتابعة للاستمرارية.
+- قسم للأذكار المتنوعة مع سبحة تفاعلية.
 - وضع التركيز والتحكم بحجم النص.
-- دعم العربية والإنجليزية والإندونيسية.
-- دعم الوضع الفاتح والداكن.
+- العربية والإنجليزية والإندونيسية.
+- الوضع الفاتح والداكن.
 - حفظ التقدم والإعدادات محليًا.
 - تصميم متجاوب مع مختلف الأجهزة.
-
-## التقنيات المستخدمة
-
-<div align="center">
-
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-
-</div>
-
+ 
+## التقنيات
+ 
+![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-1572B6?style=flat-square&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+ 
 ## الهوية البصرية
-
-<div align="center">
-
-![Color](https://img.shields.io/badge/97563D-97563D?style=for-the-badge)
-![Color](https://img.shields.io/badge/708267-708267?style=for-the-badge)
-![Color](https://img.shields.io/badge/D9B27A-D9B27A?style=for-the-badge)
-![Color](https://img.shields.io/badge/3F4E66-3F4E66?style=for-the-badge)
-
-</div>
-
+ 
+| `#97563D` | `#708267` | `#D9B27A` | `#3F4E66` |
+|:-:|:-:|:-:|:-:|
+| ![](https://img.shields.io/badge/-%20%20%20%20%20%20-97563D?style=flat-square) | ![](https://img.shields.io/badge/-%20%20%20%20%20%20-708267?style=flat-square) | ![](https://img.shields.io/badge/-%20%20%20%20%20%20-D9B27A?style=flat-square) | ![](https://img.shields.io/badge/-%20%20%20%20%20%20-3F4E66?style=flat-square) |
+ 
 ## مصادر المحتوى
-
+ 
 - [إسلام هاوس](https://islamhouse.com/ar/)
 - [موسوعة الأحاديث النبوية](https://hadeethenc.com/ar/)
-- رسالة الحرمين.
-
-## حالة المشروع
-
-الإصدار الثاني — قيد التطوير والاختبار.
-
+- رسالة الحرمين
+ 
 ---
-
+ 
 <div align="center">
-
+ 
 **وِرد | Wird**
-
-كلَّ يومٍ وِرد
-
+ 
 </div>
+ 
+</div>
+ 
