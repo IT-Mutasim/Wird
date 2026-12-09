@@ -283,6 +283,10 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 /* ---------- v0.5: home header, date toggle, desktop layouts ---------- */
 .hhead{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand tools" "greet greet";align-items:center;gap:8px 12px}
 .hh-brand{grid-area:brand}.hh-greet{grid-area:greet;display:flex;flex-direction:column;align-items:flex-start}.hh-tools{grid-area:tools}
+.avatar-link{display:inline-flex;flex:none;border-radius:50%}
+.wird-avatar{display:block;flex:none;border-radius:50%}
+.account-intro{display:flex;align-items:center;gap:14px}
+.account-intro p{margin:0;min-width:0}
 .datebtn{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0;border:0;background:none;color:var(--ink-muted);font-size:13px;cursor:pointer;text-align:start}
 .datebtn svg{width:15px;height:15px;flex:none}
 .datebtn:hover span{text-decoration:underline;text-underline-offset:3px}

@@ -7,7 +7,7 @@
 <meta name="claude:search" content="وِرد | Wird — النموذج التفاعلي النهائي: ورد مقترح حسب الوقت، قارئ بعداد وحجم نص، سلسلة الالتزام، حلقة الإنجاز، التقويم، الشارات، الأهداف، حديقة «كل يوم نبتة» متساوية القياس. عربي/English/Indonesia.">
 <meta name="description" content="أذكارك اليومية، وطمأنينة ترافق يومك.">
 <meta name="theme-color" content="#FAF7F2">
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ItmI2ZDYsdivIj48dGl0bGU+2YjZkNix2K88L3RpdGxlPjxyZWN0IHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjciIGZpbGw9IiNGM0VFRTYiLz48cGF0aCBmaWxsPSIjQjA2QTRFIiBkPSJNOCAyOSBWMTQuNSBBOCA4IDAgMCAxIDI0IDE0LjUgVjI5IFoiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjIxIiByPSIzIiBmaWxsPSIjRDlCMjdBIi8+PC9zdmc+" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDk2IDk2Ij4KICA8Y2lyY2xlIGN4PSI0OCIgY3k9IjQ4IiByPSI0NiIgZmlsbD0iI0YzRThENyIgc3Ryb2tlPSIjQ0VCNTk2IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBmaWxsPSIjOTk1RDQ4IiBkPSJNMjIgNzRWNDNhMjYgMjYgMCAwIDEgNTIgMHYzMWE0NCA0NCAwIDAgMS01MiAwWiIvPgogIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0YyRDI5OCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjMuNSIgZD0iTTQ4IDc2VjQ5Ii8+CiAgPHBhdGggZmlsbD0iI0NFRDZCNCIgZD0iTTQ4IDY4Yy0xMCAwLTE2LTYtMTctMTUgMTAgMCAxNyA2IDE3IDE1WiIvPgogIDxwYXRoIGZpbGw9IiNFMkQzQTMiIGQ9Ik00OCA2MGMwLTkgNi0xNSAxNi0xNi0xIDktNyAxNS0xNiAxNloiLz4KICA8cGF0aCBmaWxsPSIjRjFCQThGIiBkPSJNNDggNTFjLTYtNi03LTEzIDAtMjIgNyA5IDYgMTYgMCAyMloiLz4KICA8cGF0aCBmaWxsPSIjRjlERkJDIiBkPSJNNDggNTJjLTktMS0xNC04LTE0LTE3IDggMiAxMyA3IDE0IDE0IDItNyA3LTEyIDE0LTE0IDAgOS01IDE2LTE0IDE3WiIvPgo8L3N2Zz4K" type="image/svg+xml">
 <style>
 /* وِرد | Wird — prototype styles
    VOICE: calm, warm, unhurried — a courtyard in the shade hour.
@@ -294,6 +294,10 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
 /* ---------- v0.5: home header, date toggle, desktop layouts ---------- */
 .hhead{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand tools" "greet greet";align-items:center;gap:8px 12px}
 .hh-brand{grid-area:brand}.hh-greet{grid-area:greet;display:flex;flex-direction:column;align-items:flex-start}.hh-tools{grid-area:tools}
+.avatar-link{display:inline-flex;flex:none;border-radius:50%}
+.wird-avatar{display:block;flex:none;border-radius:50%}
+.account-intro{display:flex;align-items:center;gap:14px}
+.account-intro p{margin:0;min-width:0}
 .datebtn{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0;border:0;background:none;color:var(--ink-muted);font-size:13px;cursor:pointer;text-align:start}
 .datebtn svg{width:15px;height:15px;flex:none}
 .datebtn:hover span{text-decoration:underline;text-underline-offset:3px}
@@ -4134,6 +4138,7 @@ function wirdCard() {
     </div>
   </section>`;
 }
+const avatar = (size) => `<img class="wird-avatar" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDk2IDk2Ij4KICA8Y2lyY2xlIGN4PSI0OCIgY3k9IjQ4IiByPSI0NiIgZmlsbD0iI0YzRThENyIgc3Ryb2tlPSIjQ0VCNTk2IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBmaWxsPSIjOTk1RDQ4IiBkPSJNMjIgNzRWNDNhMjYgMjYgMCAwIDEgNTIgMHYzMWE0NCA0NCAwIDAgMS01MiAwWiIvPgogIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0YyRDI5OCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjMuNSIgZD0iTTQ4IDc2VjQ5Ii8+CiAgPHBhdGggZmlsbD0iI0NFRDZCNCIgZD0iTTQ4IDY4Yy0xMCAwLTE2LTYtMTctMTUgMTAgMCAxNyA2IDE3IDE1WiIvPgogIDxwYXRoIGZpbGw9IiNFMkQzQTMiIGQ9Ik00OCA2MGMwLTkgNi0xNSAxNi0xNi0xIDktNyAxNS0xNiAxNloiLz4KICA8cGF0aCBmaWxsPSIjRjFCQThGIiBkPSJNNDggNTFjLTYtNi03LTEzIDAtMjIgNyA5IDYgMTYgMCAyMloiLz4KICA8cGF0aCBmaWxsPSIjRjlERkJDIiBkPSJNNDggNTJjLTktMS0xNC04LTE0LTE3IDggMiAxMyA3IDE0IDE0IDItNyA3LTEyIDE0LTE0IDAgOS01IDE2LTE0IDE3WiIvPgo8L3N2Zz4K" width="${size}" height="${size}" alt="">`;
 function vHome() {
   const st = stats(), n = doneCount(TODAY);
   const hour = new Date().getHours(); const greet = hour >= 3 && hour < 12 ? 'greet_m' : hour < 20 && hour >= 12 ? 'greet_e' : 'greet_s';
@@ -4147,7 +4152,7 @@ function vHome() {
   return `<div class="page page--wide page--home">
     <header class="hhead"><a class="brand hh-brand" href="#home"><img src="${isDark() ? WIRD_MARK_DARK : WIRD_MARK}" width="34" height="34" alt=""><b>${esc(tr('appName'))}</b></a>
       <div class="hh-greet"><h1 class="h2" tabindex="-1">${esc(tr(greet))}</h1><button type="button" class="datebtn" data-act="calToggle" aria-label="${esc(date + SEP() + tr('calToggle'))}">${I('cal')}<span>${esc(date)}</span></button></div>
-      <div class="tools hh-tools">${langPick()}${themeBtn()}</div></header>
+      <div class="tools hh-tools">${langPick()}${themeBtn()}<a class="avatar-link" href="#account" aria-label="${esc(tr('account'))}" title="${esc(tr('account'))}">${avatar(44)}</a></div></header>
     ${back ? `<div class="notice n-info">${I('leaf')}<span>${esc(tr('welcomeBack'))}</span></div>` : ''}
     ${missedMorning() ? `<div class="notice n-info missed">${I('leaf')}<span>${esc(tr('missedM'))}</span></div>` : ''}
     ${!storageOK ? `<div class="notice n-error">${I('info')}<span>${esc(tr('storageOff'))}</span></div>` : ''}
@@ -4433,10 +4438,10 @@ function vReminders() {
     <p class="tiny muted note">${I('info')}<span>${esc(tr('remSim'))}</span></p></div>`;
 }
 function vAccount() {
-  if (S.acct) return `<div class="page">${header(tr('account'), 'prefs')}<section class="card scard about"><span class="sico big">${I('user')}</span><b class="h2">${esc(tr('demoUser'))}</b><span class="chip">${esc(tr('accSignedIn'))}</span><button class="btn btn-s" type="button" data-act="signOut">${esc(tr('signOut'))}</button></section><p class="tiny muted note">${I('info')}<span>${esc(tr('accSim'))}</span></p></div>`;
+  if (S.acct) return `<div class="page">${header(tr('account'), 'prefs')}<section class="card scard about">${avatar(72)}<b class="h2">${esc(tr('demoUser'))}</b><span class="chip">${esc(tr('accSignedIn'))}</span><button class="btn btn-s" type="button" data-act="signOut">${esc(tr('signOut'))}</button></section><p class="tiny muted note">${I('info')}<span>${esc(tr('accSim'))}</span></p></div>`;
   const ben = tr('accBenefits').split('|').map((b) => `<li><span class="sico">${I('check')}</span><span>${esc(b)}</span></li>`).join('');
   return `<div class="page">${header(tr('accTitle'), 'prefs')}
-    <section class="card scard"><p>${esc(tr('accBody'))}</p><ul class="how">${ben}</ul></section>
+    <section class="card scard"><div class="account-intro">${avatar(64)}<p>${esc(tr('accBody'))}</p></div><ul class="how">${ben}</ul></section>
     <section class="card scard"><button class="btn btn-s btn-block" type="button" data-act="signIn" data-v="google"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg>${esc(tr('accGoogle'))}</button>
       <div class="or"><span>${esc(tr('or'))}</span></div>
       <form class="stack" data-form="email" novalidate><div class="field"><label for="em" class="small">${esc(tr('email'))}</label><input id="em" type="email" autocomplete="email" inputmode="email" dir="ltr" aria-describedby="em-err"><span id="em-err" class="small" style="color:var(--status-error)" aria-live="polite"></span></div><button class="btn btn-p btn-block" type="submit">${I('mail')}${esc(tr('accEmail'))}</button></form></section>

@@ -411,6 +411,7 @@ function wirdCard() {
     </div>
   </section>`;
 }
+const avatar = (size) => `<img class="wird-avatar" src="assets/wird-avatar.svg" width="${size}" height="${size}" alt="">`;
 function vHome() {
   const st = stats(), n = doneCount(TODAY);
   const hour = new Date().getHours(); const greet = hour >= 3 && hour < 12 ? 'greet_m' : hour < 20 && hour >= 12 ? 'greet_e' : 'greet_s';
@@ -424,7 +425,7 @@ function vHome() {
   return `<div class="page page--wide page--home">
     <header class="hhead"><a class="brand hh-brand" href="#home"><img src="assets/${isDark() ? 'wird-mark-dark' : 'wird-mark'}.svg" width="34" height="34" alt=""><b>${esc(tr('appName'))}</b></a>
       <div class="hh-greet"><h1 class="h2" tabindex="-1">${esc(tr(greet))}</h1><button type="button" class="datebtn" data-act="calToggle" aria-label="${esc(date + SEP() + tr('calToggle'))}">${I('cal')}<span>${esc(date)}</span></button></div>
-      <div class="tools hh-tools">${langPick()}${themeBtn()}</div></header>
+      <div class="tools hh-tools">${langPick()}${themeBtn()}<a class="avatar-link" href="#account" aria-label="${esc(tr('account'))}" title="${esc(tr('account'))}">${avatar(44)}</a></div></header>
     ${back ? `<div class="notice n-info">${I('leaf')}<span>${esc(tr('welcomeBack'))}</span></div>` : ''}
     ${missedMorning() ? `<div class="notice n-info missed">${I('leaf')}<span>${esc(tr('missedM'))}</span></div>` : ''}
     ${!storageOK ? `<div class="notice n-error">${I('info')}<span>${esc(tr('storageOff'))}</span></div>` : ''}
@@ -710,10 +711,10 @@ function vReminders() {
     <p class="tiny muted note">${I('info')}<span>${esc(tr('remSim'))}</span></p></div>`;
 }
 function vAccount() {
-  if (S.acct) return `<div class="page">${header(tr('account'), 'prefs')}<section class="card scard about"><span class="sico big">${I('user')}</span><b class="h2">${esc(tr('demoUser'))}</b><span class="chip">${esc(tr('accSignedIn'))}</span><button class="btn btn-s" type="button" data-act="signOut">${esc(tr('signOut'))}</button></section><p class="tiny muted note">${I('info')}<span>${esc(tr('accSim'))}</span></p></div>`;
+  if (S.acct) return `<div class="page">${header(tr('account'), 'prefs')}<section class="card scard about">${avatar(72)}<b class="h2">${esc(tr('demoUser'))}</b><span class="chip">${esc(tr('accSignedIn'))}</span><button class="btn btn-s" type="button" data-act="signOut">${esc(tr('signOut'))}</button></section><p class="tiny muted note">${I('info')}<span>${esc(tr('accSim'))}</span></p></div>`;
   const ben = tr('accBenefits').split('|').map((b) => `<li><span class="sico">${I('check')}</span><span>${esc(b)}</span></li>`).join('');
   return `<div class="page">${header(tr('accTitle'), 'prefs')}
-    <section class="card scard"><p>${esc(tr('accBody'))}</p><ul class="how">${ben}</ul></section>
+    <section class="card scard"><div class="account-intro">${avatar(64)}<p>${esc(tr('accBody'))}</p></div><ul class="how">${ben}</ul></section>
     <section class="card scard"><button class="btn btn-s btn-block" type="button" data-act="signIn" data-v="google"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg>${esc(tr('accGoogle'))}</button>
       <div class="or"><span>${esc(tr('or'))}</span></div>
       <form class="stack" data-form="email" novalidate><div class="field"><label for="em" class="small">${esc(tr('email'))}</label><input id="em" type="email" autocomplete="email" inputmode="email" dir="ltr" aria-describedby="em-err"><span id="em-err" class="small" style="color:var(--status-error)" aria-live="polite"></span></div><button class="btn btn-p btn-block" type="submit">${I('mail')}${esc(tr('accEmail'))}</button></form></section>
