@@ -140,7 +140,7 @@ const tr = (k, p) => { let s = t[k] != null ? t[k] : (L.ar[k] != null ? L.ar[k] 
 const N = (n) => new Intl.NumberFormat(t.locale).format(n);
 const PCT = (x) => new Intl.NumberFormat(t.locale, {style: 'percent', maximumFractionDigits: 0}).format(x);
 const PL = {
-  ar: {day: ['يوم واحد', 'يومان', '{n} أيام', '{n} يومًا'], plant: ['نبتة واحدة', 'نبتتان', '{n} نباتات', '{n} نبتة'], item: ['ذكر واحد', 'ذكران', '{n} أذكار', '{n} ذكرًا'], bed: ['حوض واحد', 'حوضان', '{n} أحواض', '{n} حوضًا'], kind: ['نوع واحد', 'نوعان', '{n} أنواع', '{n} نوعًا'], times: ['مرة واحدة', 'مرتان', '{n} مرات', '{n} مرة'], round: ['جولة واحدة', 'جولتان', '{n} جولات', '{n} جولة'], year: ['سنة', 'سنتان', '{n} سنوات', '{n} سنة']},
+  ar: {day: ['يوم واحد', 'يومان', '{n} أيام', '{n} يومًا'], plant: ['نبتة واحدة', 'نبتتان', '{n} نباتات', '{n} نبتة'], item: ['ذكر واحد', 'ذكران', '{n} أذكار', '{n} ذكرًا'], bed: ['حوض واحد', 'حوضان', '{n} أحواض', '{n} حوضًا'], kind: ['نوع واحد', 'نوعان', '{n} أنواع', '{n} نوعًا'], times: ['مرة واحدة', 'مرتان', '{n} مرات', '{n} مرة'], round: ['مرة واحدة', 'مرتان', '{n} مرات', '{n} مرة'], year: ['سنة', 'سنتان', '{n} سنوات', '{n} سنة']},
   en: {day: ['1 day', '{n} days'], plant: ['1 plant', '{n} plants'], item: ['1 dhikr', '{n} adhkar'], bed: ['1 bed', '{n} beds'], kind: ['1 kind', '{n} kinds'], times: ['once', '{n} times'], round: ['1 round', '{n} rounds'], year: ['1 year', '{n} years']},
   id: {day: ['{n} hari'], plant: ['{n} tanaman'], item: ['{n} zikir'], bed: ['{n} petak'], kind: ['{n} jenis'], times: ['{n} kali'], round: ['{n} putaran'], year: ['{n} tahun']}
 };
@@ -301,15 +301,14 @@ function wirdCard() {
   if (all) return `<section class="wx w-${w} is-done" aria-labelledby="wx-t" data-slot="${w}">
     <div class="wx-arch"><div class="wx-ring">${wRing(1)}<div class="wx-mid"><span class="wx-ico">${I('check')}</span><b>${esc(PCT(1))}</b></div></div></div>
     <div class="wx-info"><h2 id="wx-t">${esc(tr('allDoneT'))}</h2><p class="small muted">${esc(tr('plantOfDay', {k: flower(kindOf(TODAY))}))}</p>
-      <a class="btn btn-p btn-block" href="#free">${I('spark')}${esc(tr('freeTitle'))}</a>
+      <a class="btn btn-p btn-block" href="#free">${esc(tr('freeTitle'))}</a>
       <a class="wx-all" href="#adhkar">${esc(tr('allWirds'))}${fwdIcon()}</a></div></section>`;
   return `<section class="wx w-${w}${p.done ? ' is-done' : ''}" aria-labelledby="wx-t" data-slot="${w}">
     <div class="wx-arch"><div class="wx-ring">${wRing(frac)}<div class="wx-mid"><span class="wx-ico">${I(p.done ? 'check' : w)}</span><b>${esc(PCT(frac))}</b></div></div></div>
     <div class="wx-info">
-      <span class="wx-chip" title="${esc(tr('sugHint'))}">${I('spark')}${esc(tr('sugChip'))}</span>
       <h2 id="wx-t">${esc(wName(w))}</h2>
       <p class="small muted">${esc(meta)}</p>${timeLine(w, p)}
-      ${p.done ? `<a class="btn btn-p btn-block" href="${nextW ? '#r-s' : '#free'}">${I(nextW ? 's' : 'spark')}${esc(nextW ? wName('s') : tr('freeTitle'))}</a><a class="btn btn-s btn-block wx-again" href="${href}"${jump}>${esc(btn)}</a>` : `<a class="btn btn-p btn-block" href="${href}"${jump}>${esc(btn)}</a>`}
+      ${p.done ? `<a class="btn btn-p btn-block" href="${nextW ? '#r-s' : '#free'}">${nextW ? I('s') : ''}${esc(nextW ? wName('s') : tr('freeTitle'))}</a><a class="btn btn-s btn-block wx-again" href="${href}"${jump}>${esc(btn)}</a>` : `<a class="btn btn-p btn-block" href="${href}"${jump}>${esc(btn)}</a>`}
       <a class="wx-all" href="#adhkar">${esc(tr('allWirds'))}${fwdIcon()}</a>
     </div>
   </section>`;
