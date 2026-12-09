@@ -702,14 +702,14 @@ html.dark .wx::before{opacity:.7}
 <meta property="og:title" content="وِرد | Wird">
 <meta property="og:description" content="أذكارك اليومية، وطمأنينة ترافق يومك.">
 <meta property="og:url" content="https://wird-app-three.vercel.app/">
-<meta property="og:image" content="https://wird-app-three.vercel.app/wird-v2.0-final/wird-v2.0-final/code/dist/app/assets/wird-share.png">
+<meta property="og:image" content="https://wird-app-three.vercel.app/assets/wird-share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="وِرد — أذكارك اليومية، وطمأنينة ترافق يومك">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="وِرد | Wird">
 <meta name="twitter:description" content="أذكارك اليومية، وطمأنينة ترافق يومك.">
-<meta name="twitter:image" content="https://wird-app-three.vercel.app/wird-v2.0-final/wird-v2.0-final/code/dist/app/assets/wird-share.png">
+<meta name="twitter:image" content="https://wird-app-three.vercel.app/assets/wird-share.png">
 </head>
 <body>
 <button id="skip" class="skip" type="button" data-act="skip">تخطَّ إلى المحتوى</button>
@@ -3741,22 +3741,120 @@ const kindOf = (s) => G.KINDS[(((diff(s, EPOCH) + 1) % 9) + 9) % 9];
 
 /* ---------- state ---------- */
 let storageOK = true;
-function load() { try { const r = localStorage.getItem(KEY); return r ? JSON.parse(r) : null; } catch (e) { storageOK = false; return null; } }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storageOK = false; } }
-function guessLang() { const n = (navigator.language || 'ar').toLowerCase(); return n.startsWith('ar') ? 'ar' : (n.startsWith('id') || n.startsWith('ms')) ? 'id' : n.startsWith('en') ? 'en' : 'ar'; }
+let lastStored;
+function save() {
+  const next = JSON.stringify(S);
+  if (next === lastStored) return;
+  try {
+    localStorage.setItem(KEY, next);
+    lastStored = next;
+    storageOK = true;
+  } catch { storageOK = false; }
+}
 function fresh(lang) {
   return {v: 1, lang: lang || 'ar', theme: 'system', size: 'm', auto: true, haptics: true,
     goals: [{from: TODAY, g: 'me'}], days: {}, started: TODAY,
     rem: {m: {on: true, t: '06:00'}, e: {on: true, t: '16:30'}, s: {on: false, t: '22:30'}}, fired: {},
     acct: null, prompted: false, scenario: null, focus: false, cal: 'h'};
 }
-let S = load();
-if (!S || S.v !== 1) S = fresh('ar');
-if (!L[S.lang]) S.lang = 'ar';
-/* text size: three shared levels (reader −/+ and Settings); older numeric sizes map to the nearest level */
 const SIZES = {s: 22, m: 26, l: 32}, SIZE_ORDER = ['s', 'm', 'l'];
-if (!SIZES[S.size]) S.size = typeof S.size === 'number' ? (S.size <= 23 ? 's' : S.size >= 29 ? 'l' : 'm') : 'm';
-delete S.welcomed;
+const record = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+const validDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && iso(parse(s)) === s;
+const validTime = (s) => typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
+const natural = (n) => Number.isSafeInteger(n) && n >= 0;
+function counters(raw) {
+  return Object.fromEntries(Object.entries(record(raw) ? raw : {}).filter(([id, n]) => /^[a-zA-Z0-9_-]+$/.test(id) && natural(n)));
+}
+function restore(raw) {
+  const state = fresh('ar');
+  if (!record(raw) || raw.v !== 1) return state;
+  if (typeof raw.lang === 'string' && Object.hasOwn(L, raw.lang)) state.lang = raw.lang;
+  if (['system', 'light', 'dark'].includes(raw.theme)) state.theme = raw.theme;
+  if (SIZE_ORDER.includes(raw.size)) state.size = raw.size;
+  else if (typeof raw.size === 'number') state.size = raw.size <= 23 ? 's' : raw.size >= 29 ? 'l' : 'm';
+  if (raw.cal === 'g') state.cal = 'g';
+  for (const k of ['auto', 'haptics', 'trans', 'focus', 'prompted']) {
+    if (typeof raw[k] === 'boolean') state[k] = raw[k];
+  }
+  if ([0, 33, 100].includes(raw.ftg)) state.ftg = raw.ftg;
+  if (natural(raw.ms)) state.ms = raw.ms;
+  if (SCEN.includes(raw.scenario)) state.scenario = raw.scenario;
+  if (['email', 'google'].includes(raw.acct?.via)) state.acct = {via: raw.acct.via};
+  if (Array.isArray(raw.goals)) state.goals = raw.goals.filter(g => validDate(g?.from) && typeof g.g === 'string' && Object.hasOwn(GOALS, g.g));
+  for (const w of W) {
+    const reminder = raw.rem?.[w];
+    if (typeof reminder?.on === 'boolean') state.rem[w].on = reminder.on;
+    if (validTime(reminder?.t)) state.rem[w].t = reminder.t;
+  }
+  state.fired = Object.fromEntries(Object.entries(record(raw.fired) ? raw.fired : {}).filter(([k,v]) => W.includes(k.slice(-1)) && validDate(k.slice(0,-1)) && v === 1));
+  if (validDate(raw.free?.d)) state.free = {d: raw.free.d, c: counters(raw.free.c)};
+  state.started = validDate(raw.started) ? raw.started : TODAY;
+  for (const [date, day] of Object.entries(record(raw.days) ? raw.days : {})) {
+    if (!validDate(date) || !record(day)) continue;
+    for (const w of W) {
+      const r = day[w];
+      if (!record(r)) continue;
+      if (!state.days[date]) state.days[date] = {};
+      state.days[date][w] = {c: counters(r.c), i: natural(r.i) ? r.i : 0, done: r.done === true};
+      if (date < state.started) state.started = date;
+    }
+  }
+  return state;
+}
+let S = fresh('ar');
+
+// Non-secure HTTP origins lack Web Locks. A read/write IndexedDB transaction
+// gives their tabs the same ordering without storing another copy of the data.
+let lockDatabase;
+function withDatabaseLock(run) {
+  if (!lockDatabase) {
+    lockDatabase = new Promise((resolve, reject) => {
+      const open = indexedDB.open(KEY + '.locks', 1);
+      open.onupgradeneeded = () => open.result.createObjectStore('state');
+      open.onsuccess = () => resolve(open.result);
+      open.onerror = () => reject(open.error);
+    });
+  }
+  return lockDatabase.then(db => {
+    const tx = db.transaction('state', 'readwrite');
+    tx.objectStore('state').get(KEY).onsuccess = run;
+  }, run);
+}
+
+// Read and modify the latest snapshot under the same cross-tab lock.
+function withState(action) {
+  function run() {
+    let stored;
+    try { stored = localStorage.getItem(KEY); } catch { storageOK = false; }
+    if (stored !== undefined && stored !== lastStored) {
+      let raw;
+      try { raw = JSON.parse(stored); } catch { raw = null; }
+      const restored = restore(raw);
+      undoStack = undoStack.filter(u =>
+        JSON.stringify(restored.days[TODAY]?.[u.w]) === JSON.stringify(S.days[TODAY]?.[u.w]));
+      S = restored;
+      t = L[S.lang];
+      lastStored = stored;
+      if (stored !== null) save(); // Persist repairs, including removal of old demo email addresses.
+    }
+    const day = iso(new Date());
+    if (day !== TODAY) {
+      if (calMonth === TODAY.slice(0, 7)) calMonth = day.slice(0, 7);
+      TODAY = day;
+      undoStack = [];
+      clearTimeout(autoT);
+      render();
+    }
+    action();
+  }
+  if (navigator.locks) {
+    return navigator.locks.request(KEY, run).catch(error => {
+      if (error.name === 'SecurityError') return withDatabaseLock(run);
+      throw error;
+    });
+  }
+  return withDatabaseLock(run);
+}
 
 /* ---------- content ---------- */
 /* Content is used exactly as listed in the data file: texts, translations, sources, order (category_order) and counts.
@@ -3943,7 +4041,7 @@ function applyTheme() {
   document.documentElement.classList.toggle('dark', isDark());
   const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = isDark() ? '#1B1917' : '#FAF7F2';
 }
-if (mq && mq.addEventListener) mq.addEventListener('change', () => { if (S.theme === 'system') render(); });
+if (mq && mq.addEventListener) mq.addEventListener('change', () => { if (S.theme === 'system') withState(render); });
 
 /* ---------- small components ---------- */
 function arc(cx, cy, r, a0, a1) {
@@ -4320,7 +4418,7 @@ function vPrefs() {
       <div class="slist">${sw('auto', 'next', tr('autoAdvance'))}${sw('haptics', 'vib', tr('haptics'))}</div>
     </section>
     </div><div class="stack">
-    <section class="card scard" aria-labelledby="sc3"><h2 class="scard-t" id="sc3">${esc(tr('setMore'))}</h2><div class="slist">${link('reminders', 'bell', tr('reminders'), remOn || tr('remOff'))}${link('account', 'user', tr('account'), S.acct ? tr('accountIn', {n: S.acct.name}) : tr('accountGuest'))}${link('sources', 'doc', tr('sources'))}${link('about', 'info', tr('about'))}</div></section>
+    <section class="card scard" aria-labelledby="sc3"><h2 class="scard-t" id="sc3">${esc(tr('setMore'))}</h2><div class="slist">${link('reminders', 'bell', tr('reminders'), remOn || tr('remOff'))}${link('account', 'user', tr('account'), S.acct ? tr('accountIn', {n: tr('demoUser')}) : tr('accountGuest'))}${link('sources', 'doc', tr('sources'))}${link('about', 'info', tr('about'))}</div></section>
     <section class="card scard" aria-labelledby="sc4"><h2 class="scard-t" id="sc4">${esc(tr('setData'))}</h2><div class="slist">
       <button type="button" class="set" data-act="demo">${ico('spark')}<span class="t"><b>${esc(tr('demoTitle'))}</b><small>${esc(tr('demoSub'))}</small></span>${fwdIcon()}</button>
       <button type="button" class="set set-danger" data-act="reset">${ico('trash')}<span class="t"><b>${esc(tr('reset'))}</b></span></button></div></section>
@@ -4328,14 +4426,14 @@ function vPrefs() {
 }
 
 function vReminders() {
-  const rows = W.map((w) => `<div class="set w-${w}"><span class="sico wtint">${I(w)}</span><span class="t"><b id="rl-${w}">${esc(wName(w))}</b><small>${esc(tr('remHint_' + w))}</small></span><input class="time" type="time" value="${S.rem[w].t}" data-act="remTime" data-v="${w}" aria-label="${esc(tr('remTime', {w: wName(w)}))}" ${S.rem[w].on ? '' : 'disabled'}><button type="button" class="switch" role="switch" aria-checked="${S.rem[w].on}" aria-labelledby="rl-${w}" data-act="remOn" data-v="${w}"></button></div>`).join('');
+  const rows = W.map((w) => `<div class="set w-${w}"><span class="sico wtint">${I(w)}</span><span class="t"><b id="rl-${w}">${esc(wName(w))}</b><small>${esc(tr('remHint_' + w))}</small></span><input class="time" type="time" value="${esc(S.rem[w].t)}" data-act="remTime" data-v="${w}" aria-label="${esc(tr('remTime', {w: wName(w)}))}" ${S.rem[w].on ? '' : 'disabled'}><button type="button" class="switch" role="switch" aria-checked="${S.rem[w].on}" aria-labelledby="rl-${w}" data-act="remOn" data-v="${w}"></button></div>`).join('');
   return `<div class="page">${header(tr('remTitle'), 'prefs')}
     <section class="card scard"><div class="slist">${rows}</div></section>
     <section class="card scard"><div class="slist"><button type="button" class="set" data-act="remTest"><span class="sico">${I('bell')}</span><span class="t"><b>${esc(tr('remTest'))}</b></span>${fwdIcon()}</button></div></section>
     <p class="tiny muted note">${I('info')}<span>${esc(tr('remSim'))}</span></p></div>`;
 }
 function vAccount() {
-  if (S.acct) return `<div class="page">${header(tr('account'), 'prefs')}<section class="card scard about"><span class="sico big">${I('user')}</span><b class="h2">${esc(S.acct.name)}</b><span class="chip">${esc(tr('accSignedIn'))}</span><button class="btn btn-s" type="button" data-act="signOut">${esc(tr('signOut'))}</button></section><p class="tiny muted note">${I('info')}<span>${esc(tr('accSim'))}</span></p></div>`;
+  if (S.acct) return `<div class="page">${header(tr('account'), 'prefs')}<section class="card scard about"><span class="sico big">${I('user')}</span><b class="h2">${esc(tr('demoUser'))}</b><span class="chip">${esc(tr('accSignedIn'))}</span><button class="btn btn-s" type="button" data-act="signOut">${esc(tr('signOut'))}</button></section><p class="tiny muted note">${I('info')}<span>${esc(tr('accSim'))}</span></p></div>`;
   const ben = tr('accBenefits').split('|').map((b) => `<li><span class="sico">${I('check')}</span><span>${esc(b)}</span></li>`).join('');
   return `<div class="page">${header(tr('accTitle'), 'prefs')}
     <section class="card scard"><p>${esc(tr('accBody'))}</p><ul class="how">${ben}</ul></section>
@@ -4373,8 +4471,7 @@ function vAbout() {
 /* ---------- demo scenarios ---------- */
 const SCEN = ['typical', 'new', 'partial', 'one', 'all', 'long', 'return'];
 function applyScenario(sc) {
-  const keep = {lang: S.lang, theme: S.theme, size: S.size, auto: S.auto, haptics: S.haptics, rem: S.rem, acct: S.acct};
-  S = Object.assign(fresh(S.lang), keep, {scenario: sc, prompted: true});
+  S = {...S, days: {}, free: undefined, started: TODAY, scenario: sc, prompted: true};
   const set = (o, ws) => { const d = addDays(TODAY, o); S.days[d] = S.days[d] || {}; ws.forEach((w) => { S.days[d][w] = {c: {}, i: 0, done: true}; }); };
   const part = (w, idx) => { const r = rec(TODAY, w, true); listFor(w).slice(0, idx).forEach((x) => { r.c[x.id] = target(x); }); r.i = idx; };
   const start = (o, g) => { S.started = addDays(TODAY, o); S.goals = [{from: S.started, g: g || 'me'}]; };
@@ -4436,7 +4533,7 @@ function navHTML() {
   return [['home', 'home', 'nav_home'], ['adhkar', 'book', 'nav_adhkar'], ['progress', 'sprout', 'nav_progress'], ['prefs', 'sliders', 'nav_prefs']]
     .map(([h, ic, k]) => `<a class="navi" href="#${h}"${cur === h ? ' aria-current="page"' : ''}>${I(ic)}<span>${esc(tr(k))}</span></a>`).join('');
 }
-let prevRouteKey = '', pendingFocus = null, wasDone = false, lastSlot = null, lastReader = null;
+let prevRouteKey = '', pendingFocus = null, wasDone = false, lastMinute = null, lastSlot = null, lastReader = null;
 const reachedStation = () => { const gd = stats().gd; return allStations(gd).filter((n) => gd >= n).pop() || 0; };
 /* station reached: the badge appears large in the middle of the screen for about two seconds */
 function celebrate(id) {
@@ -4455,11 +4552,11 @@ function checkStation() {
 }
 const applySize = () => document.documentElement.style.setProperty('--dhikr-size', SIZES[S.size] + 'px');
 function render() {
-  TODAY = iso(new Date()); t = L[S.lang];
+  t = L[S.lang];
   const html = document.documentElement; html.lang = S.lang; html.dir = t.dir; applyTheme();
   applySize();
   let r = route();
-  lastSlot = suggested();
+  lastSlot = suggested(); lastMinute = Math.floor(Date.now() / 60000);
   if (r.name === 'r' && !isOpen(r.w)) { location.replace('#w-' + r.w); toast(tr('lockedT')); return; }
   if (r.name === 'd' && !isDone(TODAY, r.w)) { location.replace('#w-' + r.w); return; }
   const full = ['r', 'd', 'f'].includes(r.name);
@@ -4481,7 +4578,7 @@ function render() {
     lastReader = {w: r.w, i: idx};
   } else lastReader = null;
   const key = location.hash + '|' + S.lang;
-  const titleBits = {home: tr('nav_home'), adhkar: tr('adhkarTitle'), w: r.w && wName(r.w), r: r.w && wName(r.w), d: r.w && tr('doneTitle', {w: wName(r.w)}), progress: tr('progressTitle'), prefs: tr('prefsTitle'), reminders: tr('remTitle'), account: tr('account'), sources: tr('srcTitle'), about: tr('aboutTitle'), welcome: tr('welcomeT')};
+  const titleBits = {home: tr('nav_home'), adhkar: tr('adhkarTitle'), w: r.w && wName(r.w), r: r.w && wName(r.w), d: r.w && tr('doneTitle', {w: wName(r.w)}), progress: tr('progressTitle'), prefs: tr('prefsTitle'), reminders: tr('remTitle'), account: tr('account'), sources: tr('srcTitle'), about: tr('aboutTitle'), free: tr('freeTitle'), f: r.name === 'f' && FREE[r.i].ar};
   document.title = `${titleBits[r.name]} — ${tr('appName')}`;
   if (pendingFocus) { const el = document.getElementById(pendingFocus) || v.querySelector(pendingFocus); if (el) el.focus({preventScroll: true}); pendingFocus = null; }
   else if (key !== prevRouteKey) {
@@ -4500,6 +4597,7 @@ function render() {
 /* ---------- actions ---------- */
 let pickedScen = null, autoT = null;
 function count(w) {
+  if (!isOpen(w)) { render(); return; }
   const items = listFor(w), i = curIndex(w), x = items[i], r = rec(TODAY, w, true);
   if (r.done || (r.c[x.id] || 0) >= target(x)) return;
   let ex = null;
@@ -4512,19 +4610,31 @@ function count(w) {
   const itemNow = x.mode === 'round' ? true : r.c[x.id] >= target(x);
   const nextRound = x.mode === 'round' ? expectedOf(w, x, r) : null;
   const all = items.every((y) => (r.c[y.id] || 0) >= target(y));
+  if (all) r.done = true;
   save(); pendingFocus = 'counter'; render();
   const c = document.getElementById('counter'); if (c) { c.classList.remove('tap'); void c.offsetWidth; c.classList.add('tap'); }
-  if (all) { clearTimeout(autoT); autoT = setTimeout(() => finish(w), 550); return; }
-  if (itemNow && S.auto) {
-    clearTimeout(autoT);
-    autoT = setTimeout(() => { if (route().name !== 'r' || route().w !== w) return; let n = nextRound ? items.indexOf(nextRound.card) : items.findIndex((y, k) => k > i && (r.c[y.id] || 0) < target(y)); if (n < 0) n = items.findIndex((y) => (r.c[y.id] || 0) < target(y)); if (n >= 0) { r.i = n; save(); pendingFocus = 'counter'; render(); window.scrollTo(0, 0); } }, 520);
-  }
+  if (!all && !(itemNow && S.auto)) return;
+  clearTimeout(autoT);
+  const countedDay = TODAY;
+  autoT = setTimeout(() => withState(() => {
+    if (TODAY !== countedDay || route().name !== 'r' || route().w !== w || !isOpen(w)) return;
+    const current = rec(TODAY, w);
+    if (!current || current.i !== i) return;
+    if (all && current.done) { location.hash = '#d-' + w; return; }
+    if (current.done) return;
+    const unfinished = y => !itemDone(current, y);
+    let next = nextRound ? items.indexOf(nextRound.card) : items.findIndex((y, k) => k > i && unfinished(y));
+    if (next < 0) next = items.findIndex(unfinished);
+    if (next >= 0) { current.i = next; save(); pendingFocus = 'counter'; render(); window.scrollTo(0, 0); }
+  }), all ? 550 : 520);
 }
 function finish(w) {
+  if (!isOpen(w)) { render(); return; }
   const r = rec(TODAY, w, true); if (!listFor(w).every((y) => (r.c[y.id] || 0) >= target(y))) return;
   r.done = true; save(); location.hash = '#d-' + w;
 }
 function undo(w) {
+  if (!isOpen(w)) { render(); return; }
   clearTimeout(autoT);
   let k = -1; for (let j = undoStack.length - 1; j >= 0; j--) if (undoStack[j].w === w) { k = j; break; }
   if (k < 0) return; const u = undoStack.splice(k, 1)[0]; const r = rec(TODAY, w, true);
@@ -4562,7 +4672,18 @@ document.addEventListener('click', (e) => {
     const c = document.getElementById('counter'); if (c && !c.disabled) { c.click(); return; }
   }
   const el = e.target.closest('[data-act]'); if (!el) return;
+  const link = el.closest('a[href^="#"]');
+  if (link) e.preventDefault();
+  const hash = location.hash;
+  withState(() => {
+    if (location.hash !== hash) return;
+    handleAction(el, e);
+    if (link) location.hash = link.hash;
+  });
+});
+function handleAction(el, e) {
   const a = el.dataset.act, v = el.dataset.v, r = route();
+  if (r.name === 'r' && !isOpen(r.w)) { render(); return; }
   if (a === 'scrim') { if (e.target === el) closeSheet(); return; }
   switch (a) {
     case 'language': { const fromPick = !!el.closest('.lp'); S.lang = v; t = L[v]; save(); if (fromPick) pendingFocus = '.lp-cur'; else pendingFocus = `[data-act=language][data-v="${v}"]`; render(); if (document.querySelector('.sheet')) closeSheet(); break; }
@@ -4604,21 +4725,27 @@ document.addEventListener('click', (e) => {
     case 'pickScen': pickedScen = v; el.parentElement.querySelectorAll('[role=radio]').forEach((b) => b.setAttribute('aria-checked', b === el)); break;
     case 'applyScen': applyScenario(pickedScen || 'typical'); closeSheet(); if (location.hash !== '#home') location.hash = '#home'; else render(); toast(tr('scenarioApplied')); break;
     case 'reset': sheet(`<h2 class="h2" id="sh-t">${esc(tr('reset'))}</h2><p class="small">${esc(tr('resetConfirm'))}</p><div class="row"><button class="btn btn-s" style="flex:1" type="button" data-act="closeSheet">${esc(tr('cancel'))}</button><button class="btn btn-p" style="flex:1;background:var(--status-error)" type="button" data-act="doReset">${esc(tr('reset'))}</button></div>`); break;
-    case 'doReset': { const lang = S.lang; try { localStorage.removeItem(KEY); } catch (er) {} S = fresh(lang); undoStack = []; closeSheet(); save(); location.hash = '#home'; render(); toast(tr('resetDone')); break; }
-    case 'signIn': S.acct = {name: tr('demoUser'), via: v}; save(); render(); toast(tr('accSignedIn')); break;
+    case 'doReset': { const lang = S.lang; S = fresh(lang); undoStack = []; closeSheet(); save(); location.hash = '#home'; render(); toast(tr('resetDone')); break; }
+    case 'signIn': S.acct = {via: v}; save(); render(); toast(tr('accSignedIn')); break;
     case 'signOut': S.acct = null; save(); render(); break;
     case 'closeSheet': closeSheet(); break;
     case 'skip': { const h = document.querySelector('#view h1, #view [tabindex]'); if (h) h.focus(); break; }
   }
-});
+}
 document.addEventListener('change', (e) => {
-  const el = e.target; if (el.dataset.act === 'remTime') { S.rem[el.dataset.v].t = el.value; save(); }
+  const el = e.target; if (el.dataset.act === 'remTime') {
+    withState(() => {
+      const reminder = S.rem[el.dataset.v];
+      if (validTime(el.value)) { reminder.t = el.value; save(); }
+      else el.value = reminder.t;
+    });
+  }
 });
 document.addEventListener('submit', (e) => {
   const f = e.target; if (f.dataset.form !== 'email') return; e.preventDefault();
   const inp = f.querySelector('input'), err = f.querySelector('#em-err');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(inp.value.trim())) { err.textContent = tr('emailInvalid'); inp.setAttribute('aria-invalid', 'true'); inp.focus(); return; }
-  S.acct = {name: inp.value.trim(), via: 'email'}; save(); render(); toast(tr('accSignedIn'));
+  withState(() => { S.acct = {via: 'email'}; save(); render(); toast(tr('accSignedIn')); });
 });
 document.addEventListener('keydown', (e) => {
   const sh = document.querySelector('.sheet');
@@ -4636,20 +4763,31 @@ document.addEventListener('keydown', (e) => {
   }
   if (r.name !== 'r' || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { const fwd = (e.key === 'ArrowLeft') === rtl(); const b = document.querySelector(`[data-act=nav][data-v="${fwd ? 1 : -1}"]`); if (b && !b.disabled) b.click(); e.preventDefault(); }
-  else if ((e.key === 'z' || e.key === 'Z') && !e.metaKey) { undo(r.w); }
-  else if ((e.key === ' ' || e.key === 'Enter') && e.target === document.body) { e.preventDefault(); count(r.w); }
+  else if ((e.key === 'z' || e.key === 'Z') && !e.metaKey) { withState(() => undo(r.w)); }
+  else if ((e.key === ' ' || e.key === 'Enter') && e.target === document.body) { e.preventDefault(); withState(() => count(r.w)); }
 });
-window.addEventListener('hashchange', () => { document.getElementById('toast').innerHTML = ''; render(); });
+window.addEventListener('hashchange', () => { document.getElementById('toast').innerHTML = ''; withState(render); });
 
-/* simulated reminders: only while the page is open */
-setInterval(() => {
-  const now = new Date(), hm = `${pad(now.getHours())}:${pad(now.getMinutes())}`, day = iso(now);
-  W.forEach((w) => { const rm = S.rem[w]; const k = day + w; if (rm.on && rm.t === hm && !isDone(day, w) && !S.fired[k]) { S.fired[k] = 1; save(); banner(w); } });
-  // the home wird card follows the local time: refresh it when the hour slot (or the day) changes
-  if (route().name === 'home' && (suggested() !== lastSlot || iso(now) !== TODAY || (document.querySelector('.wx-time.soon') && now.getSeconds() < 15)) && !document.querySelector('.sheet') && !document.querySelector('.lp.open')) render();
-}, 15000);
+function refreshClock() {
+  const r = route(), now = new Date();
+  if (r.name === 'r' && !isOpen(r.w)) { render(); return; }
+  if (document.querySelector('.sheet, .lp.open')) return;
+  if (suggested() !== lastSlot || (r.name === 'home' && Math.floor(now.getTime() / 60000) !== lastMinute && document.querySelector('.wx-time'))) render();
+}
+function resume() { withState(refreshClock); }
+window.addEventListener('focus', resume);
+window.addEventListener('pageshow', resume);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) resume(); });
+window.addEventListener('storage', e => {
+  if (e.key === KEY || e.key === null) withState(render);
+});
+setInterval(() => withState(() => {
+  const now = new Date(), hm = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  W.forEach((w) => { const rm = S.rem[w]; const k = TODAY + w; if (rm.on && rm.t === hm && !isDone(TODAY, w) && !S.fired[k]) { S.fired[k] = 1; save(); banner(w); } });
+  refreshClock();
+}), 15000);
 
-render();
+withState(render);
 })();
 
 </script>
