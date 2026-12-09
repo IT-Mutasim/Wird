@@ -34,10 +34,11 @@ def standalone(d):
     html = re.sub(r'<link rel="preload"[^>]*>\n?', '', html)
     html = html.replace('<link rel="stylesheet" href="css/app.css">', '<style>\n' + css + '\n</style>')
     svgs = {p.name: b64(p, 'image/svg+xml') for p in (d / 'assets').glob('*.svg')}
-    html = html.replace('href="assets/wird-favicon.svg"', 'href="%s"' % svgs['wird-favicon.svg'])
+    html = html.replace('href="assets/wird-avatar.svg"', 'href="%s"' % svgs['wird-avatar.svg'])
     def script(m):
         js = (d / m.group(1)).read_text(encoding='utf-8')
         if m.group(1) == 'js/app.js':
+            js = js.replace('src="assets/wird-avatar.svg"', 'src="%s"' % svgs['wird-avatar.svg'])
             js = js.replace('src="assets/${isDark() ? \'wird-mark-dark\' : \'wird-mark\'}.svg"', 'src="${isDark() ? WIRD_MARK_DARK : WIRD_MARK}"')
             assert 'assets/' not in js, 'unreplaced asset path'
             js = "const WIRD_MARK = '%s', WIRD_MARK_DARK = '%s';\n" % (svgs['wird-mark.svg'], svgs['wird-mark-dark.svg']) + js
