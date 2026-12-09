@@ -1,0 +1,29 @@
+/* وِرد «ظل الفناء» — CSS tokens (v2.0). Light in :root, dark in html.dark. */
+:root{
+  --bg-page:#FAF7F2;--bg-sunken:#F3EEE6;--surface:#FFFDF9;--surface-raised:#FFFFFF;--line:#E7DFD3;--line-strong:#908372;
+  --ink:#2B2622;--ink-muted:#5F564D;
+  --clay-100:#F4E4DA;--clay-300:#D9A68C;--clay-500:#B06A4E;--clay-600:#97563D;--clay-700:#7A4430;--on-clay:#FFFFFF;
+  --wheat-100:#F6EBD6;--wheat-400:#D9B27A;--wheat-600:#A87A38;--wheat-700:#8A6428;
+  --shade-100:#E3E8EF;--shade-300:#A9B6C8;--shade-500:#6F829C;--shade-700:#3F4E66;
+  --sage-400:#9AA27E;--sage-600:#6E7656;--flower-marker:#7F6FA6;--status-error:#A63D2E;
+  --shadow-2:0 8px 24px rgba(43,38,34,.10);
+  --font-display:"El Messiri","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --font-ui:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-dhikr:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;
+  --ease:cubic-bezier(.2,.7,.2,1);--dhikr-size:25px;
+  color-scheme:light;
+}
+html.dark{
+  --bg-page:#1E1C1A;--bg-sunken:#191715;--surface:#262320;--surface-raised:#2D2926;--line:#34302B;--line-strong:#655D54;
+  --ink:#E4DDD3;--ink-muted:#ABA195;
+  --clay-100:#33271F;--clay-300:#74503F;--clay-500:#A9755E;--clay-600:#9A6249;--clay-700:#CFA28B;--on-clay:#F4EDE5;
+  --wheat-100:#302A20;--wheat-400:#BFA27A;--wheat-600:#BFA27A;--wheat-700:#D2B992;
+  --shade-100:#252A31;--shade-300:#56637A;--shade-500:#8493A8;--shade-700:#A9B5C6;
+  --sage-400:#8F9679;--sage-600:#A9B092;--flower-marker:#9F94BD;--status-error:#D4806E;
+  --shadow-2:0 8px 24px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+.w-m{--wc:var(--wheat-700);--wb:var(--wheat-100);--wg:var(--wheat-600)}
+.w-e{--wc:var(--clay-700);--wb:var(--clay-100);--wg:var(--clay-500)}
+.w-s{--wc:var(--shade-700);--wb:var(--shade-100);--wg:var(--shade-500)}
+.w-f{--wc:var(--flower-marker);--wb:color-mix(in srgb,var(--flower-marker) 14%,var(--surface));--wg:var(--flower-marker)}

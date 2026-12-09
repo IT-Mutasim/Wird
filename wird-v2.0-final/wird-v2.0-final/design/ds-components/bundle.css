@@ -1,0 +1,226 @@
+/* وِرد | Wird — component styles. Reads tokens.css variables only.
+   Logical properties throughout so one stylesheet serves RTL (ar) and LTR (en, id). */
+.w-root{font-family:var(--font-ui);color:var(--ink);font-size:15px;line-height:24px;-webkit-font-smoothing:antialiased}
+.w-root *{box-sizing:border-box}
+.w-root h1,.w-root h2,.w-root h3,.w-root p{margin:0}
+.w-icon{width:22px;height:22px;flex:none}
+[dir="ltr"] .w-icon--dir{transform:scaleX(-1)}
+.w-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:where(.w-root) :focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+
+/* Button */
+.w-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:var(--radius-md);border:1px solid transparent;font:600 15px/20px var(--font-ui);cursor:pointer;text-decoration:none;transition:background-color var(--duration-fast) var(--ease-calm),transform var(--duration-fast) var(--ease-calm)}
+.w-btn:active{transform:scale(.98)}
+.w-btn[disabled],.w-btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none}
+.w-btn--primary{background:var(--action-primary);color:var(--on-action-primary)}
+.w-btn--secondary{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+.w-btn--quiet{background:transparent;color:var(--clay-700);padding:0 12px}
+.w-btn--block{width:100%}
+.w-btn--icon{width:44px;min-height:44px;padding:0;border-radius:var(--radius-pill);background:var(--surface);border-color:var(--line);color:var(--ink)}
+.w-btn--sm{min-height:44px;font-size:13px;padding:0 14px}
+
+/* Surfaces */
+.w-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:16px;box-shadow:var(--shadow-1)}
+.w-chip{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:0 10px;border-radius:var(--radius-pill);font:500 12px/18px var(--font-ui);background:var(--bg-sunken);color:var(--ink-muted)}
+.w-chip .w-icon{width:14px;height:14px}
+.w-chip--review{background:var(--wheat-100);color:var(--status-review)}
+.w-chip--demo{background:transparent;border:1px dashed var(--line-strong)}
+.w-chip--info{background:var(--shade-100);color:var(--shade-700)}
+
+/* Suggested wird (arch hero) — tint follows the wird */
+.w-wirdcard{border-radius:var(--radius-arch) var(--radius-arch) var(--radius-lg) var(--radius-lg);padding:40px 20px 20px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;color:var(--ink)}
+.w-wirdcard--morning{background:var(--wheat-100)}
+.w-wirdcard--evening{background:var(--clay-100)}
+.w-wirdcard--sleep{background:var(--shade-100)}
+.w-wirdcard__icon{width:28px;height:28px}
+.w-wirdcard--morning .w-wirdcard__icon{color:var(--wheat-700)}
+.w-wirdcard--evening .w-wirdcard__icon{color:var(--clay-700)}
+.w-wirdcard--sleep .w-wirdcard__icon{color:var(--shade-700)}
+.w-wirdcard__kicker{font-size:13px;line-height:20px;color:var(--ink-muted)}
+.w-wirdcard__title{font:700 26px/38px var(--font-display)}
+.w-wirdcard__meta{font-size:13px;line-height:20px;color:var(--ink-muted);margin-bottom:10px}
+
+/* Linear progress */
+.w-bar{height:6px;border-radius:var(--radius-pill);background:var(--bg-sunken);overflow:hidden}
+.w-bar__fill{height:100%;border-radius:inherit;background:var(--clay-500)}
+
+/* Today's three wirds */
+.w-wirdlist{display:flex;flex-direction:column}
+.w-wirdrow{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--line)}
+.w-wirdrow:last-child{border-bottom:0}
+.w-wirdrow__icon{width:36px;height:36px;border-radius:var(--radius-sm);display:grid;place-items:center}
+.w-wirdrow__icon--morning{background:var(--wheat-100);color:var(--wheat-700)}
+.w-wirdrow__icon--evening{background:var(--clay-100);color:var(--clay-700)}
+.w-wirdrow__icon--sleep{background:var(--shade-100);color:var(--shade-700)}
+.w-wirdrow__name{flex:1;font-weight:500}
+.w-wirdrow__status{font-size:13px;color:var(--ink-muted);display:inline-flex;align-items:center;gap:4px}
+.w-wirdrow__status--done{color:var(--ink);font-weight:600}
+
+/* Progress ring (3 segments) */
+.w-ring{position:relative;display:inline-grid;place-items:center}
+.w-ring svg{display:block}
+.w-ring__track{stroke:var(--bg-sunken)}
+.w-ring__seg--morning{stroke:var(--wird-morning)}
+.w-ring__seg--evening{stroke:var(--wird-evening)}
+.w-ring__seg--sleep{stroke:var(--wird-sleep)}
+.w-ring__label{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.w-ring__value{font:700 22px/28px var(--font-display)}
+.w-ring__caption{font-size:12px;line-height:16px;color:var(--ink-muted)}
+
+/* Counter */
+.w-counter{display:flex;flex-direction:column;align-items:center;gap:12px}
+.w-counter__btn{position:relative;width:168px;height:168px;border-radius:50%;border:0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
+.w-counter__ring{position:absolute;inset:0}
+.w-counter__track{stroke:var(--bg-sunken)}
+.w-counter__fill{stroke:var(--clay-500);transition:stroke-dashoffset var(--duration-fast) var(--ease-calm)}
+.w-counter__num{font:700 44px/48px var(--font-display)}
+.w-counter__of{font-size:13px;color:var(--ink-muted);display:block;text-align:center}
+.w-counter__btn--done{background:var(--clay-500);color:var(--on-clay);box-shadow:none}
+
+/* Dhikr reading block */
+.w-dhikr{background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-xl);padding:24px 20px;display:flex;flex-direction:column;gap:14px}
+.w-dhikr__title{font:600 13px/20px var(--font-ui);color:var(--ink-muted)}
+.w-dhikr__text{font-family:var(--font-dhikr);font-size:25px;line-height:50px;color:var(--ink);text-align:start;word-spacing:.04em}
+.w-dhikr__text--lg{font-size:30px;line-height:60px}
+.w-dhikr__source{font-size:12px;line-height:18px;color:var(--ink-muted);border-top:1px solid var(--line);padding-top:10px}
+
+/* Notices */
+.w-notice{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--radius-md);font-size:13px;line-height:20px}
+.w-notice--review{background:var(--wheat-100);color:var(--status-review)}
+.w-notice--info{background:var(--shade-100);color:var(--shade-700)}
+.w-notice .w-icon{width:18px;height:18px;margin-top:1px}
+
+/* Week strip & calendar — completed runs join into one band: continuity made visible */
+.w-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:6px}
+.w-day{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;line-height:14px;color:var(--ink-muted)}
+.w-day__cell{position:relative;width:100%;height:36px;display:grid;place-items:center}
+.w-day__dot{position:relative;z-index:1;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:500 12px/1 var(--font-ui);color:var(--ink-muted);border:1px dashed var(--line-strong)}
+.w-day__dot .w-icon{width:16px;height:16px}
+.w-day--done .w-day__dot{background:var(--clay-500);color:var(--on-clay);border:0}
+.w-day--partial .w-day__dot{background:var(--clay-100);color:var(--clay-700);border:1px solid var(--clay-300)}
+.w-day--today .w-day__dot{box-shadow:0 0 0 2px var(--bg-page),0 0 0 4px var(--shade-700)}
+.w-day--future .w-day__dot{border-style:solid;border-color:var(--line);color:var(--ink-muted);opacity:.6}
+.w-day--run .w-day__cell::before{content:"";position:absolute;inset-block:6px;inset-inline:0;background:var(--clay-100)}
+.w-day--run-start .w-day__cell::before{inset-inline-start:50%}
+.w-day--run-end .w-day__cell::before{inset-inline-end:50%}
+.w-cal__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.w-cal__title{font:600 17px/26px var(--font-ui)}
+.w-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12px;color:var(--ink-muted)}
+.w-legend span{display:inline-flex;align-items:center;gap:6px}
+.w-legend i{display:inline-block;width:12px;height:12px;border-radius:50%}
+
+/* Achievement pots */
+.w-pots{display:flex;gap:10px;align-items:flex-end;padding:14px 12px 0;background:var(--bg-sunken);border-radius:var(--radius-md)}
+.w-pot{display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;font-size:11px;line-height:14px;color:var(--ink-muted);text-align:center;padding-bottom:8px}
+.w-pot svg{width:48px;height:56px}
+.w-pot--locked svg{opacity:.55}
+.w-pot__label{font-weight:500;color:var(--ink)}
+.w-pot--locked .w-pot__label{color:var(--ink-muted);font-weight:400}
+
+/* Garden */
+.w-garden{border-radius:var(--radius-arch) var(--radius-arch) var(--radius-lg) var(--radius-lg);overflow:hidden;background:var(--bg-sunken)}
+.w-garden svg{display:block;width:100%;height:auto}
+.w-gardencard{display:flex;flex-direction:column;gap:10px}
+.w-gardencard__row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.w-gardencard__name{font:700 17px/26px var(--font-display)}
+.w-gardencard__hint{font-size:12px;line-height:18px;color:var(--ink-muted)}
+.w-stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.w-stage{display:flex;flex-direction:column;gap:6px;font-size:12px;line-height:16px;color:var(--ink-muted)}
+.w-stage b{color:var(--ink);font-weight:600}
+.w-stage svg{display:block;width:100%;height:auto;border-radius:var(--radius-md);background:var(--surface);border:1px solid var(--line)}
+
+/* Bottom navigation */
+.w-nav{display:flex;justify-content:space-around;background:var(--surface);border-top:1px solid var(--line);padding:6px 8px 10px}
+.w-nav__item{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:64px;min-height:52px;padding-top:8px;color:var(--ink-muted);font:500 12px/16px var(--font-ui);text-decoration:none;border-radius:var(--radius-sm)}
+.w-nav__item[aria-current="page"]{color:var(--ink);font-weight:600}
+.w-nav__item[aria-current="page"]::before{content:"";position:absolute;top:0;width:20px;height:3px;border-radius:0 0 3px 3px;background:var(--clay-500)}
+
+/* Segmented (language) */
+.w-seg{display:inline-flex;padding:3px;border-radius:var(--radius-pill);background:var(--bg-sunken);border:1px solid var(--line)}
+.w-seg__opt{min-width:56px;min-height:40px;padding:0 14px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--ink-muted);font:600 13px/1 var(--font-ui);cursor:pointer}
+.w-seg__opt[aria-checked="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1);outline:1px solid var(--line-strong)}
+
+/* Settings rows, toggle, time */
+.w-setting{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 0;border-bottom:1px solid var(--line)}
+.w-setting__text{flex:1;display:flex;flex-direction:column}
+.w-setting__label{font-weight:500}
+.w-setting__hint{font-size:12px;line-height:18px;color:var(--ink-muted)}
+.w-time{min-height:44px;padding:0 12px;border-radius:var(--radius-sm);border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:500 15px/1 var(--font-ui)}
+.w-switch{position:relative;width:52px;height:32px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);background:var(--bg-sunken);cursor:pointer;flex:none}
+.w-switch::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 1px var(--line-strong);transition:inset-inline-start var(--duration-fast) var(--ease-calm)}
+.w-switch[aria-checked="true"]{background:var(--action-primary);border-color:var(--action-primary)}
+.w-switch[aria-checked="true"]::after{inset-inline-start:23px;box-shadow:none}
+
+/* Goal options */
+.w-goals{display:flex;flex-direction:column;gap:10px}
+.w-goal{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);cursor:pointer}
+.w-goal__radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--line-strong);flex:none;display:grid;place-items:center}
+.w-goal[aria-checked="true"]{border-color:var(--clay-500);background:var(--clay-100)}
+.w-goal[aria-checked="true"] .w-goal__radio{border-color:var(--clay-600)}
+.w-goal[aria-checked="true"] .w-goal__radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--clay-600)}
+.w-goal__text{display:flex;flex-direction:column}
+.w-goal__title{font-weight:600}
+.w-goal__hint{font-size:12px;line-height:18px;color:var(--ink-muted)}
+.w-goal__icons{margin-inline-start:auto;display:flex;gap:2px;color:var(--ink-muted)}
+.w-goal__icons .w-icon{width:18px;height:18px}
+
+/* Toast, dialog, empty */
+.w-toast{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--radius-md);background:var(--ink);color:var(--bg-page);font-size:14px;line-height:20px;box-shadow:var(--shadow-2);max-width:360px}
+.w-toast .w-btn--quiet{color:var(--bg-page);min-height:36px;text-decoration:underline}
+.w-dialog{width:340px;background:var(--surface-raised);border-radius:var(--radius-xl);padding:24px;box-shadow:var(--shadow-2);display:flex;flex-direction:column;gap:12px;border:1px solid var(--line)}
+.w-dialog__title{font:700 20px/30px var(--font-display)}
+.w-dialog__body{color:var(--ink-muted);font-size:14px;line-height:22px}
+.w-dialog__actions{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.w-empty{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:24px;max-width:320px}
+.w-empty__title{font:700 20px/30px var(--font-display)}
+.w-empty__body{color:var(--ink-muted);font-size:14px;line-height:22px}
+
+@media (prefers-reduced-motion: reduce){.w-root *{transition:none!important;animation:none!important}}
+
+/* Illustrations: light/dark pairs until plants are rebuilt as token-driven components */
+.w-art{display:block;line-height:0}
+.w-art--dark{display:none}
+[data-theme="dark"] .w-art--light{display:none}
+[data-theme="dark"] .w-art--dark{display:block}
+
+/* Summary tiles (تقدمي) */
+.w-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.w-stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.w-stat__label,.w-stat__unit{font-size:11px;line-height:16px;color:var(--ink-muted)}
+.w-stat__value{font:700 24px/30px var(--font-display)}
+
+/* Streak card (الرئيسية) */
+.w-streakcard{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.w-streakcard__main{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.w-streakcard__kicker{font-size:12px;font-weight:600;color:var(--clay-700)}
+.w-streakcard__num{font:700 40px/40px var(--font-display)}
+.w-streakcard__num small{font:500 15px/1 var(--font-ui)}
+.w-streakcard__sep{width:1px;align-self:stretch;background:var(--line)}
+
+/* Daily plant */
+.w-plant{display:flex;align-items:center;gap:14px}
+.w-plant__pot{width:96px;flex:none;border-radius:48px 48px 12px 12px;overflow:hidden}
+.w-plant__name{font:700 20px/28px var(--font-display)}
+.w-plant__meta{font-size:13px;line-height:20px;color:var(--ink-muted)}
+.w-plantbar{display:flex;gap:4px}
+.w-plantbar span{flex:1;height:6px;border-radius:var(--radius-pill);background:var(--bg-sunken)}
+.w-plantbar span.is-done{background:var(--clay-500)}
+
+/* Garden bed + collection */
+.w-bed{border-radius:120px 120px var(--radius-md) var(--radius-md);overflow:hidden;border:1px solid var(--line)}
+.w-collection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.w-collection__item{display:flex;align-items:center;gap:6px;background:var(--bg-sunken);border-radius:var(--radius-sm);padding:4px 8px 4px 4px;font-size:12px}
+.w-collection__item b{margin-inline-start:auto;font-size:13px}
+
+/* Achievement badges: arch medallions */
+.w-badges{display:flex;gap:6px;flex-wrap:wrap}
+.w-badge{display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;text-align:center;font-size:10px;line-height:13px}
+.w-badge__arch{width:52px;height:62px;border-radius:26px 26px 10px 10px;display:grid;place-items:center;font:700 18px/1 var(--font-display);background:var(--clay-100);border:1px solid var(--clay-300);color:var(--clay-700)}
+.w-badge--locked .w-badge__arch{background:transparent;border:1px dashed var(--line-strong);color:var(--ink-muted)}
+.w-badge--locked{color:var(--ink-muted)}
+
+/* Calendar & week: marker for days whose plant bloomed (3 of 3) */
+.w-day__flower{position:absolute;bottom:1px;z-index:2;width:7px;height:7px;border-radius:50%;background:var(--flower-marker);box-shadow:0 0 0 1.5px var(--surface)}
+
+/* Compact language switcher (header) */
+.w-seg--compact .w-seg__opt{min-width:38px;min-height:36px;padding:0 8px;font-size:12px}
