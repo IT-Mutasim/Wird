@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>وِرد — النموذج التفاعلي</title>
+<title>وِرد | Wird</title>
 <meta name="claude:search" content="وِرد | Wird — النموذج التفاعلي النهائي: ورد مقترح حسب الوقت، قارئ بعداد وحجم نص، سلسلة الالتزام، حلقة الإنجاز، التقويم، الشارات، الأهداف، حديقة «كل يوم نبتة» متساوية القياس. عربي/English/Indonesia.">
-<meta name="description" content="وِرد — رفيقك في المحافظة على أذكار الصباح والمساء والنوم. نموذج تفاعلي للتصميم النهائي (خاص، المحتوى غير مأذون بنشره للعموم بعد).">
+<meta name="description" content="أذكارك اليومية، وطمأنينة ترافق يومك.">
 <meta name="theme-color" content="#FAF7F2">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ItmI2ZDYsdivIj48dGl0bGU+2YjZkNix2K88L3RpdGxlPjxyZWN0IHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjciIGZpbGw9IiNGM0VFRTYiLz48cGF0aCBmaWxsPSIjQjA2QTRFIiBkPSJNOCAyOSBWMTQuNSBBOCA4IDAgMCAxIDI0IDE0LjUgVjI5IFoiLz48Y2lyY2xlIGN4PSIxNiIgY3k9IjIxIiByPSIzIiBmaWxsPSIjRDlCMjdBIi8+PC9zdmc+" type="image/svg+xml">
 <style>
@@ -696,6 +696,20 @@ html.dark .wx::before{opacity:.7}
 
 </style>
 <script>try{var s=JSON.parse(localStorage.getItem('wird.prototype.v2.internal')||'null');var d=s&&(s.theme==='dark'||(s.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches));if(!s&&matchMedia('(prefers-color-scheme: dark)').matches)d=true;if(d)document.documentElement.classList.add('dark');if(s&&s.lang&&s.lang!=='ar'){document.documentElement.lang=s.lang;document.documentElement.dir='ltr';}}catch(e){}</script>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="وِرد">
+<meta property="og:title" content="وِرد | Wird">
+<meta property="og:description" content="أذكارك اليومية، وطمأنينة ترافق يومك.">
+<meta property="og:url" content="https://wird-app-three.vercel.app/">
+<meta property="og:image" content="https://wird-app-three.vercel.app/wird-v2.0-final/wird-v2.0-final/code/dist/app/assets/wird-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="وِرد — أذكارك اليومية، وطمأنينة ترافق يومك">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="وِرد | Wird">
+<meta name="twitter:description" content="أذكارك اليومية، وطمأنينة ترافق يومك.">
+<meta name="twitter:image" content="https://wird-app-three.vercel.app/wird-v2.0-final/wird-v2.0-final/code/dist/app/assets/wird-share.png">
 </head>
 <body>
 <button id="skip" class="skip" type="button" data-act="skip">تخطَّ إلى المحتوى</button>
@@ -3005,7 +3019,7 @@ ar: {
   trToggle:'الترجمة',
   freeReset:'تصفير',
   freeCount:'العدد: {n}',
-  freeSub:'سبّح واحمد وكبّر وصلِّ على النبي ﷺ',
+  freeSub:'في زحام يومك، لا تنسَ الذكر',
   freeTitle:'أذكار متنوعة',
   allDoneT:'أتممت أذكار اليوم',
   stToast:'بلغت {b}، وأُضيفت شارتها إلى إنجازاتك',
@@ -3050,10 +3064,10 @@ ar: {
   streakStartHint:'أتمّ الأوراد الثلاثة لتبدأ',
   streakWeek:'أيام مكتملة: {a}',
   trLabel:'الترجمة (مستخرجة — قيد المراجعة)',
-  roundOf:'الجولة {a} من {b}',
+  roundOf:'المرة {a} من {b}',
   roundHint:'اضغط «تمّ» بعد كل سورة لتنتقل إلى التالية.',
   goToCard:'انتقل إلى {t}',
-  doneRound:'تمّت في هذه الجولة',
+  doneRound:'تمّت في هذه المرة',
   srcEditions:'طبعات الترجمة',
   srcL2:'نسخة الكتاب العربية',
   goalToday:'هدفك اليوم: {a} من {b}',
@@ -3125,7 +3139,7 @@ ar: {
   accGoogle:'المتابعة باستخدام Google', accEmail:'المتابعة بالبريد الإلكتروني', email:'البريد الإلكتروني', send:'متابعة', accSim:'تسجيل الدخول هنا محاكاة: لا تُجمع بيانات ولا تُرسل إلى أي خادم.', accSignedIn:'متصل (محاكاة)', signOut:'تسجيل الخروج', accPromptT:'احفظ تقدمك على كل أجهزتك', accPromptB:'أتممت أول يوم. تقدمك محفوظ على هذا المتصفح فقط، وبحساب اختياري تستعيده إن غيّرت جهازك.', createAcc:'إنشاء حساب',
   // sources
   srcTitle:'المصادر ومنهجية التوثيق', srcIntro:'نصوص الأذكار مأخوذة من كتاب «حصن المسلم من أذكار الكتاب والسنة» للشيخ سعيد بن علي بن وهف القحطاني، مع الإحالة إلى مصادرها في القرآن الكريم وكتب الحديث، والترجمات من طبعات الكتاب المترجمة.', srcStatusLine:'{a} مدخلًا: الصباح {m}، والمساء {e}، والنوم {s}.', srcMethod:'منهجية العرض',
-  srcM1:'لا يُؤلَّف ذكر ولا يُعدَّل نص أو تشكيل أو عدد.', srcM2:'الأذكار تقتصر على الصباح والمساء والنوم، بالترتيب المحدد في الملف. الترتيب للتيسير لا ترتيب تعبدي لازم.', srcM3:'الذكر الذي لا يرد له عدد محدد يظهر بزر «تمّ» بدل العداد، وسور النوم الثلاث تُتمّ في ثلاث جولات مرتبطة.', srcM4:'الترجمات من طبعات الكتاب المترجمة إلى الإنجليزية والإندونيسية، وتظهر تحت النص العربي.', srcM5:'لا يجعل التطبيق إكمال القائمة شرطًا لصحة العبادة.',
+  srcM1:'لا يُؤلَّف ذكر ولا يُعدَّل نص أو تشكيل أو عدد.', srcM2:'الأذكار تقتصر على الصباح والمساء والنوم، بالترتيب المحدد في الملف. الترتيب للتيسير لا ترتيب تعبدي لازم.', srcM3:'الذكر الذي لا يرد له عدد محدد يظهر بزر «تمّ» بدل العداد، وسور النوم الثلاث تُتمّ في ثلاث مرات مرتبطة.', srcM4:'الترجمات من طبعات الكتاب المترجمة إلى الإنجليزية والإندونيسية، وتظهر تحت النص العربي.', srcM5:'لا يجعل التطبيق إكمال القائمة شرطًا لصحة العبادة.',
   srcLinks:'المصادر والروابط', srcEntries:'المداخل', colNo:'الرقم', colTitle:'العنوان', colWird:'الورد', colReps:'العدد',
   // about
   aboutTitle:'نبذة عن وِرد والخصوصية', aboutBody:'وِرد يساعدك على المحافظة على أذكار الصباح والمساء والنوم بتجربة بسيطة وهادئة، دون منافسة ولا مقارنة.', privacyT:'الخصوصية', privacyB:'كل تقدمك وإعداداتك محفوظة في هذا المتصفح فقط. لا يُرسل شيء إلى أي خادم، ولا توجد مقارنات بين المستخدمين.', worksT:'ما يعمل فعليًا في النموذج', simT:'ما هو محاكاة', notYetT:'ما لم يُنفذ بعد',
@@ -3849,7 +3863,7 @@ const tr = (k, p) => { let s = t[k] != null ? t[k] : (L.ar[k] != null ? L.ar[k] 
 const N = (n) => new Intl.NumberFormat(t.locale).format(n);
 const PCT = (x) => new Intl.NumberFormat(t.locale, {style: 'percent', maximumFractionDigits: 0}).format(x);
 const PL = {
-  ar: {day: ['يوم واحد', 'يومان', '{n} أيام', '{n} يومًا'], plant: ['نبتة واحدة', 'نبتتان', '{n} نباتات', '{n} نبتة'], item: ['ذكر واحد', 'ذكران', '{n} أذكار', '{n} ذكرًا'], bed: ['حوض واحد', 'حوضان', '{n} أحواض', '{n} حوضًا'], kind: ['نوع واحد', 'نوعان', '{n} أنواع', '{n} نوعًا'], times: ['مرة واحدة', 'مرتان', '{n} مرات', '{n} مرة'], round: ['جولة واحدة', 'جولتان', '{n} جولات', '{n} جولة'], year: ['سنة', 'سنتان', '{n} سنوات', '{n} سنة']},
+  ar: {day: ['يوم واحد', 'يومان', '{n} أيام', '{n} يومًا'], plant: ['نبتة واحدة', 'نبتتان', '{n} نباتات', '{n} نبتة'], item: ['ذكر واحد', 'ذكران', '{n} أذكار', '{n} ذكرًا'], bed: ['حوض واحد', 'حوضان', '{n} أحواض', '{n} حوضًا'], kind: ['نوع واحد', 'نوعان', '{n} أنواع', '{n} نوعًا'], times: ['مرة واحدة', 'مرتان', '{n} مرات', '{n} مرة'], round: ['مرة واحدة', 'مرتان', '{n} مرات', '{n} مرة'], year: ['سنة', 'سنتان', '{n} سنوات', '{n} سنة']},
   en: {day: ['1 day', '{n} days'], plant: ['1 plant', '{n} plants'], item: ['1 dhikr', '{n} adhkar'], bed: ['1 bed', '{n} beds'], kind: ['1 kind', '{n} kinds'], times: ['once', '{n} times'], round: ['1 round', '{n} rounds'], year: ['1 year', '{n} years']},
   id: {day: ['{n} hari'], plant: ['{n} tanaman'], item: ['{n} zikir'], bed: ['{n} petak'], kind: ['{n} jenis'], times: ['{n} kali'], round: ['{n} putaran'], year: ['{n} tahun']}
 };
@@ -4010,15 +4024,14 @@ function wirdCard() {
   if (all) return `<section class="wx w-${w} is-done" aria-labelledby="wx-t" data-slot="${w}">
     <div class="wx-arch"><div class="wx-ring">${wRing(1)}<div class="wx-mid"><span class="wx-ico">${I('check')}</span><b>${esc(PCT(1))}</b></div></div></div>
     <div class="wx-info"><h2 id="wx-t">${esc(tr('allDoneT'))}</h2><p class="small muted">${esc(tr('plantOfDay', {k: flower(kindOf(TODAY))}))}</p>
-      <a class="btn btn-p btn-block" href="#free">${I('spark')}${esc(tr('freeTitle'))}</a>
+      <a class="btn btn-p btn-block" href="#free">${esc(tr('freeTitle'))}</a>
       <a class="wx-all" href="#adhkar">${esc(tr('allWirds'))}${fwdIcon()}</a></div></section>`;
   return `<section class="wx w-${w}${p.done ? ' is-done' : ''}" aria-labelledby="wx-t" data-slot="${w}">
     <div class="wx-arch"><div class="wx-ring">${wRing(frac)}<div class="wx-mid"><span class="wx-ico">${I(p.done ? 'check' : w)}</span><b>${esc(PCT(frac))}</b></div></div></div>
     <div class="wx-info">
-      <span class="wx-chip" title="${esc(tr('sugHint'))}">${I('spark')}${esc(tr('sugChip'))}</span>
       <h2 id="wx-t">${esc(wName(w))}</h2>
       <p class="small muted">${esc(meta)}</p>${timeLine(w, p)}
-      ${p.done ? `<a class="btn btn-p btn-block" href="${nextW ? '#r-s' : '#free'}">${I(nextW ? 's' : 'spark')}${esc(nextW ? wName('s') : tr('freeTitle'))}</a><a class="btn btn-s btn-block wx-again" href="${href}"${jump}>${esc(btn)}</a>` : `<a class="btn btn-p btn-block" href="${href}"${jump}>${esc(btn)}</a>`}
+      ${p.done ? `<a class="btn btn-p btn-block" href="${nextW ? '#r-s' : '#free'}">${nextW ? I('s') : ''}${esc(nextW ? wName('s') : tr('freeTitle'))}</a><a class="btn btn-s btn-block wx-again" href="${href}"${jump}>${esc(btn)}</a>` : `<a class="btn btn-p btn-block" href="${href}"${jump}>${esc(btn)}</a>`}
       <a class="wx-all" href="#adhkar">${esc(tr('allWirds'))}${fwdIcon()}</a>
     </div>
   </section>`;

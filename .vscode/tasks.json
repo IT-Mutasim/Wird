@@ -1,0 +1,12 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Open Wird in browser",
+            "type": "process",
+            "command": "explorer.exe",
+            "args": ["${workspaceFolder}\\index.html"],
+            "problemMatcher": []
+        }
+    ]
+}

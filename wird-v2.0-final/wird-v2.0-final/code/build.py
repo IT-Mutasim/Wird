@@ -10,8 +10,8 @@ The content is not approved for public release yet (release_approved: false): ke
 import base64, pathlib, re, shutil
 ROOT = pathlib.Path(__file__).resolve().parent
 CFG = dict(data='data/internal/data.js',
-    TITLE='وِرد — النموذج التفاعلي',
-    DESC='وِرد — رفيقك في المحافظة على أذكار الصباح والمساء والنوم. نموذج تفاعلي للتصميم النهائي (خاص، المحتوى غير مأذون بنشره للعموم بعد).',
+    TITLE='وِرد | Wird',
+    DESC='أذكارك اليومية، وطمأنينة ترافق يومك.',
     SEARCH='وِرد | Wird — النموذج التفاعلي النهائي: ورد مقترح حسب الوقت، قارئ بعداد وحجم نص، سلسلة الالتزام، حلقة الإنجاز، التقويم، الشارات، الأهداف، حديقة «كل يوم نبتة» متساوية القياس. عربي/English/Indonesia.')
 
 def build():
